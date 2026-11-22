@@ -11,8 +11,16 @@ Historique des choix. Les règles en vigueur sont dans `.claude/rules/exercices.
 ## Notation sur l'exercice dans la fiche de suivi
 
 - **Date :** 2026. Choix du club.
-- **Décision :** sous chaque exercice du programme, on note l'exercice (non abordé / en cours d'acquisition / acquis), même une compétence validée. Plusieurs exercices se notent sur un même critère.
+- **Décision :** sous chaque exercice du programme, on note l'exercice (non abordé, devenu « non travaillé » le 2026-11-22 / en cours d'acquisition / acquis), même une compétence validée. Plusieurs exercices se notent sur un même critère.
 - **Conséquences :** `CritereVue.etatsExercices`, rappel « Exercices déjà notés », pastille de compétence recalculée à l'écran.
+
+## « NT, non travaillé » au lieu de « NA, non abordé »
+
+- **Date :** 2026-11-22. Demande du club.
+- **Contexte :** les boutons de note affichaient NA / ECA / A. Dans le classeur du club, NT veut dire « non travaillé » et NA « non acquis » (4ᵉ statut, à venir avec l'import du classeur) : le même sigle aurait eu deux sens.
+- **Décision :** l'état `NON_ABORDE` s'affiche « NT, non travaillé » partout : boutons de note et légende de la grille, vue globale, synthèse de l'élève, synthèse des notes, notation groupée, fiche PDF. Simple changement de libellé : ni l'API, ni la base, ni les notes déjà prises ne changent.
+- **Écarté :** un 4ᵉ état distinct de « non abordé » ; c'est le même état, renommé.
+- **Conséquences :** manuels et voix off des vidéos parlent de NT ; le scénario des vidéos touche le bouton « Non travaillé ». Reste à reporter dans `.claude/rules/exercices.md` (fichier protégé, non modifiable par l'IA) : « Boutons de note en sigles **NT** / ECA / A » au lieu de « NA / ECA / A ».
 
 ## Base d'exercices par compétence
 
