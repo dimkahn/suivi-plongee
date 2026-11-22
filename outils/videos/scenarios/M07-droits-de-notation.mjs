@@ -1,5 +1,5 @@
 // M7 — Ce qu'on a le droit de noter.
-// Tournage du 2026-10-12, 12e série (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-11-22, boutons NT non travaillé (ancien NA) (changer cette date dans tous les scénarios les fait tous retourner).
 import { ouvrirGrille } from '../grille.mjs';
 
 export default {

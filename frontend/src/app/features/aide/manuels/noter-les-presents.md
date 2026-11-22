@@ -24,7 +24,7 @@ Depuis « Présences », le bouton « Noter les présents » note en une fois to
 
 ## Bon à savoir
 
-- **Rien ne recule** : un critère acquis reste acquis, un critère en cours reste en cours ; un critère non abordé passe « en cours ». Le commentaire s'ajoute dans tous les cas.
+- **Rien ne recule** : un critère acquis reste acquis, un critère en cours reste en cours ; un critère non travaillé passe « en cours ». Le commentaire s'ajoute dans tous les cas.
 - Tant qu'un commentaire manque, « Valider la notation » reste grisé : le champ vide est encadré en orange et marqué « À compléter ».
 - Les élèves doivent préparer la même version du MFT, et être notés présents.
 - N2 et N3 en piscine ou en fosse : la notation va au suivi d'entraînement, à part de l'évaluation en milieu naturel (voir « Noter un élève pendant la séance »).

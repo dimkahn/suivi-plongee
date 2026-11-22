@@ -12,7 +12,7 @@ import { SchemaExerciceComponent } from '../../core/schema-exercice.component';
 import { ChargementComponent } from '../../core/chargement.component';
 
 const LIBELLES: Record<string, string> = {
-  NON_ABORDE: 'NA', EN_COURS: 'ECA', ACQUIS: 'A'
+  NON_ABORDE: 'NT', EN_COURS: 'ECA', ACQUIS: 'A'
 };
 
 @Component({
@@ -55,7 +55,7 @@ const LIBELLES: Record<string, string> = {
       <p class="legende secondaire">
         <span class="pastille acquis">A</span> acquis
         <span class="pastille encours">ECA</span> en cours d'acquisition
-        <span class="pastille neant">NA</span> non abordé
+        <span class="pastille neant">NT</span> non travaillé
         @if (m.milieuNaturelExclusif) {
           <span class="pastille acquis entrainement">A</span> case en pointillés : entraînement en piscine / fosse
         }
@@ -588,7 +588,7 @@ export class MatriceComponent {
 
   libelleLong(cellule: CelluleMatrice | null): string {
     if (!cellule) return 'jamais noté';
-    return cellule.statut === 'ACQUIS' ? 'acquis' : cellule.statut === 'EN_COURS' ? 'en cours' : 'non abordé';
+    return cellule.statut === 'ACQUIS' ? 'acquis' : cellule.statut === 'EN_COURS' ? 'en cours' : 'non travaillé';
   }
 
   suffixe(cellule: CelluleMatrice | null): string {

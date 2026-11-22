@@ -19,7 +19,7 @@ const ATELIERS: Record<string, string> = { NAGE: 'nage', BLOC: 'bloc', THEORIE: 
 /**
  * Synthèse des notations d'une séance pour un niveau (choix du club, 2026) :
  * critère par critère, combien d'élèves en sont à « acquis », « en cours »
- * ou « non abordé » à la fin de la séance, puis élève par élève ce qu'il a
+ * ou « non travaillé » à la fin de la séance, puis élève par élève ce qu'il a
  * reçu, et les présents pas encore évalués. L'état montré est celui de
  * l'exercice noté (`statutAffiche`), celui de la compétence n'est rappelé
  * que s'il diffère. Lecture seule, réseau obligatoire.
@@ -112,7 +112,7 @@ const ATELIERS: Record<string, string> = { NAGE: 'nage', BLOC: 'bloc', THEORIE: 
               </tbody>
             </table>
           </div>
-          <p class="secondaire legende">État de l'exercice noté : A acquis · EC en cours · NA non abordé · – pas de note. Exercice et encadrant de chaque note : vues « Par critère » et « Par élève ».</p>
+          <p class="secondaire legende">État de l'exercice noté : A acquis · EC en cours · NT non travaillé · – pas de note. Exercice et encadrant de chaque note : vues « Par critère » et « Par élève ».</p>
         } @else if (vue() === 'CRITERES') {
           @if (s.criteres.length === 0) {
             <div class="carte vide"><p>Aucune note n'a encore été prise sur cette séance pour ce niveau.</p></div>
@@ -124,7 +124,7 @@ const ATELIERS: Record<string, string> = { NAGE: 'nage', BLOC: 'bloc', THEORIE: 
               <p class="compteurs">
                 <span class="etat acquis">{{ c.acquis }} acquis</span>
                 <span class="etat encours">{{ c.enCours }} en cours</span>
-                @if (c.nonAborde > 0) { <span class="etat neant">{{ c.nonAborde }} non abordé</span> }
+                @if (c.nonAborde > 0) { <span class="etat neant">{{ c.nonAborde }} non travaillé</span> }
               </p>
               <ul class="notes">
                 @for (n of c.notes; track n.cursusId) {
@@ -288,7 +288,7 @@ export class SyntheseSeanceComponent {
   }
 
   libelle(statut: Statut): string {
-    return statut === 'ACQUIS' ? 'Acquis' : statut === 'EN_COURS' ? 'En cours' : 'Non abordé';
+    return statut === 'ACQUIS' ? 'Acquis' : statut === 'EN_COURS' ? 'En cours' : 'Non travaillé';
   }
 
   classe(statut: Statut): string {
@@ -305,7 +305,7 @@ export class SyntheseSeanceComponent {
   }
 
   abrege(statut: Statut): string {
-    return statut === 'ACQUIS' ? 'A' : statut === 'EN_COURS' ? 'EC' : 'NA';
+    return statut === 'ACQUIS' ? 'A' : statut === 'EN_COURS' ? 'EC' : 'NT';
   }
 
   /** Sous le nom, comme sur le tableau papier : qui l'a noté, et ce qu'il a fait (nage, bloc + théorie...). */

@@ -20,7 +20,7 @@ import { notationEntamee } from '../../core/notation-entamee';
  * élèves présents (tous par défaut) et un ou plusieurs critères ; cocher un
  * critère ouvre son commentaire, obligatoire, commun aux élèves notés. Le
  * serveur ne fait jamais reculer un élève : un critère acquis reste acquis,
- * en cours reste en cours, non abordé passe en cours ; le commentaire
+ * en cours reste en cours, non travaillé passe en cours ; le commentaire
  * s'ajoute dans tous les cas.
  *
  * Les critères dépendent de la version du MFT figée sur chaque cursus : on
@@ -38,7 +38,7 @@ import { notationEntamee } from '../../core/notation-entamee';
                   [confirmerFermeture]="entamee() ? 'Abandonner la notation ? Les critères cochés et les commentaires seront perdus.' : null">
       @if (ouvert()) {
         <p class="secondaire">
-          Chaque critère coché demande son commentaire. Rien ne recule : seul un critère non abordé passe en cours.
+          Chaque critère coché demande son commentaire. Rien ne recule : seul un critère non travaillé passe en cours.
         </p>
 
         @if (!reseau.enLigne()) {

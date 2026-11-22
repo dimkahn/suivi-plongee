@@ -155,10 +155,10 @@ Compte : `e2@club.fr` · formats téléphone et ordinateur · 75 s
 6. Référent du groupe ? « Noter au nom de » rattrape la note d'un encadrant : laissez « Moi-même » pour noter à votre nom.
 7. « Au programme » : les compétences que la progression prévoit ce mois-ci.
 8. Si son groupe a préparé la séance, ses exercices s'affichent aussi, chacun avec ses critères à noter juste dessous.
-9. Trois états, en sigles sur les boutons : NA non abordé, ECA en cours d'acquisition, A acquis. La légende est en haut de la fiche.
+9. Trois états, en sigles sur les boutons : NT non travaillé, ECA en cours d'acquisition, A acquis. La légende est en haut de la fiche.
 10. Tiago l'avait noté « en cours » la semaine dernière. Aujourd'hui, il réussit le parcours de surface.
 11. La note porte sur l'exercice réalisé : « 1. Exercice », juste au-dessus des boutons. S'il manque, l'appli le demande au moment de noter.
-12. Une fois l'exercice choisi, les boutons notent l'exercice : NA, ECA ou A.
+12. Une fois l'exercice choisi, les boutons notent l'exercice : NT, ECA ou A.
 13. L'état du critère s'affiche à part, sous son nom, et celui de la compétence à côté de son titre.
 14. Seul un exercice de maîtrise, comme celui-ci, fait passer le critère à « Acquis ».
 15. Votre nom et la date s'affichent sous le critère.
@@ -470,7 +470,7 @@ Compte : `e2@club.fr` · formats téléphone et ordinateur · 81 s
 9. Un deuxième critère ? Même chose, avec son propre commentaire.
 10. Tant qu'un commentaire manque, il est marqué « À compléter » et « Valider la notation » reste grisé.
 11. Rien ne recule : un critère acquis reste acquis, un critère en cours reste en cours.
-12. Un critère non abordé passe « en cours ». Le commentaire s'ajoute dans tous les cas.
+12. Un critère non travaillé passe « en cours ». Le commentaire s'ajoute dans tous les cas.
 13. La notation groupée demande le réseau.
 14. Le bilan s'affiche en haut de la feuille de présence.
 15. Dans la fiche de Hugo, le vidage de masque est passé « en cours », avec le commentaire.
@@ -503,7 +503,7 @@ Compte : `e2@club.fr` · formats téléphone et ordinateur
 4. En haut, le bilan : présents, élèves évalués, et ceux qui ne l'ont pas encore été.
 5. Le tableau : une ligne par élève, une colonne par critère noté avec l'état de l'exercice réalisé, et les commentaires.
 6. Devant chaque nom, la photo de l'élève ; dessous, l'encadrant qui l'a noté et ce qu'il a fait ce soir-là.
-7. Par critère : combien d'élèves ont l'exercice acquis, en cours ou non abordé.
+7. Par critère : combien d'élèves ont l'exercice acquis, en cours ou non travaillé.
 8. Puis, pour chacun, l'exercice noté, l'état de la compétence s'il diffère, l'encadrant et ses commentaires.
 9. Par élève : les notes de chacun sur la séance.
 10. « Pas encore évalué » signale un présent qui n'a reçu aucune note.

@@ -1,5 +1,8 @@
 package fr.club.plongee;
 
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
@@ -75,6 +78,21 @@ class ExportPdfTest {
         assertThat(pdf).isNotEmpty();
         // Un PDF valide commence toujours par cette signature.
         assertThat(new String(pdf, 0, 5, StandardCharsets.US_ASCII)).isEqualTo("%PDF-");
+    }
+
+    @Test
+    @DisplayName("Un critère jamais noté est « Non travaillé » sur la fiche PDF, comme dans le classeur du club")
+    void critereNonNoteNonTravaille() throws Exception {
+        long cursus = cursusDuNiveau("N1");
+        byte[] pdf = mvc.perform(get("/api/cursus/" + cursus + "/fiche.pdf")
+                        .header("Authorization", jeton("e2@club.fr")))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray();
+
+        try (PDDocument document = Loader.loadPDF(pdf)) {
+            String texte = new PDFTextStripper().getText(document);
+            assertThat(texte).contains("Non travaillé").doesNotContain("Non abordé");
+        }
     }
 
     @Test

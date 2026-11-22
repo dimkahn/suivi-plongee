@@ -152,7 +152,7 @@ public class FichePdfService {
         StringBuilder lignes = new StringBuilder();
         for (GrilleService.CritereVue c : bloc.criteres()) {
             String entrainement = !avecEntrainement ? ""
-                    : "<td>%s</td>".formatted(c.entrainement() == null ? "Non abordé"
+                    : "<td>%s</td>".formatted(c.entrainement() == null ? "Non travaillé"
                             : libelleStatut(c.entrainement().statut()) + " (" + c.entrainement().le().format(DATE) + ")");
             lignes.append("""
                 <tr>
@@ -197,7 +197,7 @@ public class FichePdfService {
         return switch (statut) {
             case "ACQUIS" -> "Acquis";
             case "EN_COURS" -> "En cours";
-            default -> "Non abordé";
+            default -> "Non travaillé";
         };
     }
 

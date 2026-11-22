@@ -1,5 +1,5 @@
 // M17 — Noter les présents en une fois, depuis la feuille de présence.
-// Tournage du 2026-11-21, retourné pour la notation groupée plus lisible (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-11-22, « non travaillé » au lieu de « non abordé » (changer cette date dans tous les scénarios les fait tous retourner).
 // Séance du lundi 21 septembre en piscine : les présences y sont déjà
 // (données de démo), l'appel du 28 reste à M3.
 import { critere } from '../grille.mjs';
@@ -46,7 +46,7 @@ export default {
     await pause(800);
 
     await legende('Rien ne recule : un critère acquis reste acquis, un critère en cours reste en cours.', 4000);
-    await legende('Un critère non abordé passe « en cours ». Le commentaire s\'ajoute dans tous les cas.', 4000);
+    await legende('Un critère non travaillé passe « en cours ». Le commentaire s\'ajoute dans tous les cas.', 4000);
     await legende('La notation groupée demande le réseau.', 0);
     await toucher(dialogue.getByRole('button', { name: 'Valider la notation' }), { apres: 2000 });
     await legende('Le bilan s\'affiche en haut de la feuille de présence.', 0);

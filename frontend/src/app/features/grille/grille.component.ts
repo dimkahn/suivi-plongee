@@ -371,7 +371,7 @@ const cle = (critereId: number, entrainement: boolean) => `${entrainement ? 'e' 
 
       <!-- Les boutons de note n'affichent que les sigles : la légende les explique une fois pour toutes. -->
       <p class="legende-etats" aria-hidden="true">
-        <span><strong>NA</strong> non abordé</span>
+        <span><strong>NT</strong> non travaillé</span>
         <span><strong>ECA</strong> en cours d'acquisition</span>
         <span><strong>A</strong> acquis</span>
       </p>
@@ -1385,7 +1385,7 @@ export class GrilleComponent implements OnDestroy {
    * `libelle` reste le nom lu par les lecteurs d'écran et la bulle au survol.
    */
   readonly etats = [
-    { valeur: 'NON_ABORDE' as Statut, libelle: 'Non abordé', court: 'NA',  classe: 'neant' },
+    { valeur: 'NON_ABORDE' as Statut, libelle: 'Non travaillé', court: 'NT',  classe: 'neant' },
     { valeur: 'EN_COURS'   as Statut, libelle: 'En cours',   court: 'ECA', classe: 'encours' },
     { valeur: 'ACQUIS'     as Statut, libelle: 'Acquis',     court: 'A',   classe: 'acquis' }
   ];
@@ -1828,7 +1828,7 @@ export class GrilleComponent implements OnDestroy {
 
   /** Sous un exercice de la séance, on note l'exercice : libellés propres. */
   readonly etatsExercice = [
-    { valeur: 'NON_ABORDE' as Statut, libelle: 'Non abordé', court: 'NA', classe: 'neant' },
+    { valeur: 'NON_ABORDE' as Statut, libelle: 'Non travaillé', court: 'NT', classe: 'neant' },
     { valeur: 'EN_COURS'   as Statut, libelle: 'En cours d\'acquisition', court: 'ECA', classe: 'encours' },
     { valeur: 'ACQUIS'     as Statut, libelle: 'Acquis', court: 'A', classe: 'acquis' }
   ];
@@ -1898,7 +1898,7 @@ export class GrilleComponent implements OnDestroy {
     return liste.map(n => ({ ...n, statut: this.etatDeLExercice(critere, n.exercice).statut }));
   }
 
-  /** Sigle d'un état (NA / ECA / A), comme sur les boutons de note. */
+  /** Sigle d'un état (NT / ECA / A), comme sur les boutons de note. */
   sigleStatut(statut: Statut): string {
     return this.etatsExercice.find(e => e.valeur === statut)?.court ?? '';
   }
