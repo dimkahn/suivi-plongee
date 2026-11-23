@@ -371,9 +371,10 @@ const cle = (critereId: number, entrainement: boolean) => `${entrainement ? 'e' 
 
       <!-- Les boutons de note n'affichent que les sigles : la légende les explique une fois pour toutes. -->
       <p class="legende-etats" aria-hidden="true">
-        <span><strong>NT</strong> non travaillé</span>
+        <span><strong>NA</strong> non acquis</span>
         <span><strong>ECA</strong> en cours d'acquisition</span>
         <span><strong>A</strong> acquis</span>
+        <span>Thème pas abordé : rien à noter, il reste <strong>NT</strong> non travaillé</span>
       </p>
 
       @if (message(); as m) { <div class="alerte" role="status">{{ m }}</div> }
@@ -1203,6 +1204,7 @@ const cle = (critereId: number, entrainement: boolean) => `${entrainement ? 'e' 
     .etat.encours.actif { background: var(--en-cours-clair); border-color: var(--en-cours); color: var(--en-cours); }
     .etat.acquis.actif  { background: var(--acquis-clair);  border-color: var(--acquis);  color: var(--acquis); }
     .etat.neant.actif   { background: #EEF2F4; border-color: var(--craie); color: var(--encre); }
+    .etat.nonacquis.actif { background: var(--non-acquis-clair); border-color: var(--non-acquis); color: var(--non-acquis); }
     /* Le pointillé dit « enregistré ici, pas encore chez le serveur ». */
     .etat.differe { border-style: dashed; }
 
@@ -1385,10 +1387,16 @@ export class GrilleComponent implements OnDestroy {
    * `libelle` reste le nom lu par les lecteurs d'écran et la bulle au survol.
    */
   readonly etats = [
-    { valeur: 'NON_ABORDE' as Statut, libelle: 'Non travaillé', court: 'NT',  classe: 'neant' },
+    { valeur: 'NON_ACQUIS' as Statut, libelle: 'Non acquis', court: 'NA',  classe: 'nonacquis' },
     { valeur: 'EN_COURS'   as Statut, libelle: 'En cours',   court: 'ECA', classe: 'encours' },
     { valeur: 'ACQUIS'     as Statut, libelle: 'Acquis',     court: 'A',   classe: 'acquis' }
   ];
+
+  /**
+   * NT non travaillé n'est pas un bouton : c'est l'absence de note (choix du
+   * club, 2026-11-23). Les notes « non abordé » d'avant s'affichent ainsi.
+   */
+  private readonly nonTravaille = { valeur: 'NON_ABORDE' as Statut, libelle: 'Non travaillé', court: 'NT', classe: 'neant' };
 
   /**
    * Superpose les saisies en attente à la grille venue du serveur. Le moniteur
@@ -1828,7 +1836,7 @@ export class GrilleComponent implements OnDestroy {
 
   /** Sous un exercice de la séance, on note l'exercice : libellés propres. */
   readonly etatsExercice = [
-    { valeur: 'NON_ABORDE' as Statut, libelle: 'Non travaillé', court: 'NT', classe: 'neant' },
+    { valeur: 'NON_ACQUIS' as Statut, libelle: 'Non acquis', court: 'NA', classe: 'nonacquis' },
     { valeur: 'EN_COURS'   as Statut, libelle: 'En cours d\'acquisition', court: 'ECA', classe: 'encours' },
     { valeur: 'ACQUIS'     as Statut, libelle: 'Acquis', court: 'A', classe: 'acquis' }
   ];
@@ -1898,9 +1906,9 @@ export class GrilleComponent implements OnDestroy {
     return liste.map(n => ({ ...n, statut: this.etatDeLExercice(critere, n.exercice).statut }));
   }
 
-  /** Sigle d'un état (NT / ECA / A), comme sur les boutons de note. */
+  /** Sigle d'un état (NT / NA / ECA / A), comme sur les boutons de note. */
   sigleStatut(statut: Statut): string {
-    return this.etatsExercice.find(e => e.valeur === statut)?.court ?? '';
+    return [this.nonTravaille, ...this.etatsExercice].find(e => e.valeur === statut)?.court ?? '';
   }
 
   /** L'exercice noté est-il celui sur lequel portera la prochaine note ? */
@@ -2365,7 +2373,7 @@ export class GrilleComponent implements OnDestroy {
   }
 
   libelleStatut(statut: string): string {
-    return this.etats.find(e => e.valeur === statut)?.libelle ?? statut;
+    return [this.nonTravaille, ...this.etats].find(e => e.valeur === statut)?.libelle ?? statut;
   }
 
   /**

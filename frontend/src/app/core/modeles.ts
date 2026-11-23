@@ -1,4 +1,5 @@
-export type Statut = 'NON_ABORDE' | 'EN_COURS' | 'ACQUIS';
+/** NON_ABORDE : NT non travaillé (pas de note) ; NON_ACQUIS : NA non acquis. */
+export type Statut = 'NON_ABORDE' | 'NON_ACQUIS' | 'EN_COURS' | 'ACQUIS';
 
 export interface Session {
   jetonAcces: string;
@@ -1802,6 +1803,7 @@ export interface CritereSyntheseVue {
   savoirFaire: string;
   acquis: number;
   enCours: number;
+  nonAcquis: number;
   nonAborde: number;
   notes: NoteSyntheseVue[];
 }

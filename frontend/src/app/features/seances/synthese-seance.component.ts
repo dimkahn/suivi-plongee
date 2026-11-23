@@ -112,7 +112,7 @@ const ATELIERS: Record<string, string> = { NAGE: 'nage', BLOC: 'bloc', THEORIE: 
               </tbody>
             </table>
           </div>
-          <p class="secondaire legende">État de l'exercice noté : A acquis · EC en cours · NT non travaillé · – pas de note. Exercice et encadrant de chaque note : vues « Par critère » et « Par élève ».</p>
+          <p class="secondaire legende">État de l'exercice noté : A acquis · EC en cours · NA non acquis · NT non travaillé · – pas de note. Exercice et encadrant de chaque note : vues « Par critère » et « Par élève ».</p>
         } @else if (vue() === 'CRITERES') {
           @if (s.criteres.length === 0) {
             <div class="carte vide"><p>Aucune note n'a encore été prise sur cette séance pour ce niveau.</p></div>
@@ -124,6 +124,7 @@ const ATELIERS: Record<string, string> = { NAGE: 'nage', BLOC: 'bloc', THEORIE: 
               <p class="compteurs">
                 <span class="etat acquis">{{ c.acquis }} acquis</span>
                 <span class="etat encours">{{ c.enCours }} en cours</span>
+                @if (c.nonAcquis > 0) { <span class="etat nonacquis">{{ c.nonAcquis }} non acquis</span> }
                 @if (c.nonAborde > 0) { <span class="etat neant">{{ c.nonAborde }} non travaillé</span> }
               </p>
               <ul class="notes">
@@ -201,6 +202,7 @@ const ATELIERS: Record<string, string> = { NAGE: 'nage', BLOC: 'bloc', THEORIE: 
             font-weight: 700; border: 1px solid var(--trait); }
     .etat.acquis { background: var(--acquis-clair); border-color: var(--acquis); color: var(--acquis); }
     .etat.encours { background: var(--en-cours-clair); border-color: var(--en-cours); color: var(--en-cours); }
+    .etat.nonacquis { background: var(--non-acquis-clair); border-color: var(--non-acquis); color: var(--non-acquis); }
     .etat.neant { color: var(--craie); }
     .notes { list-style: none; margin: var(--pas) 0 0; padding: 0; display: grid; gap: var(--pas); }
     .notes li { display: flex; flex-direction: column; gap: 2px; padding-top: var(--pas);
@@ -288,11 +290,13 @@ export class SyntheseSeanceComponent {
   }
 
   libelle(statut: Statut): string {
-    return statut === 'ACQUIS' ? 'Acquis' : statut === 'EN_COURS' ? 'En cours' : 'Non travaillé';
+    return statut === 'ACQUIS' ? 'Acquis' : statut === 'EN_COURS' ? 'En cours'
+      : statut === 'NON_ACQUIS' ? 'Non acquis' : 'Non travaillé';
   }
 
   classe(statut: Statut): string {
-    return statut === 'ACQUIS' ? 'acquis' : statut === 'EN_COURS' ? 'encours' : 'neant';
+    return statut === 'ACQUIS' ? 'acquis' : statut === 'EN_COURS' ? 'encours'
+      : statut === 'NON_ACQUIS' ? 'nonacquis' : 'neant';
   }
 
   /** L'élève d'une note, pour sa photo dans la vue « Par critère ». */
@@ -305,7 +309,7 @@ export class SyntheseSeanceComponent {
   }
 
   abrege(statut: Statut): string {
-    return statut === 'ACQUIS' ? 'A' : statut === 'EN_COURS' ? 'EC' : 'NT';
+    return statut === 'ACQUIS' ? 'A' : statut === 'EN_COURS' ? 'EC' : statut === 'NON_ACQUIS' ? 'NA' : 'NT';
   }
 
   /** Sous le nom, comme sur le tableau papier : qui l'a noté, et ce qu'il a fait (nage, bloc + théorie...). */

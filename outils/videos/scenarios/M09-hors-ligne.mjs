@@ -1,5 +1,5 @@
 // M9 — Travailler sans réseau au bord du bassin.
-// Tournage du 2026-11-22, boutons NT non travaillé (ancien NA) (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-11-23, boutons NA non acquis / ECA / A, NT sans note (changer cette date dans tous les scénarios les fait tous retourner).
 import { APPLI } from '../commun.mjs';
 import { critere, choisirExercice } from '../grille.mjs';
 

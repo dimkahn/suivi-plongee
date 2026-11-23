@@ -1,5 +1,5 @@
 // M21 — La synthèse des notes d'une séance, pour un niveau.
-// Tournage du 2026-11-22, NT non travaillé (ancien NA) (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-11-23, NA non acquis et NT non travaillé (changer cette date dans tous les scénarios les fait tous retourner).
 // Séance du lundi 21 septembre en piscine : Tiago y a noté plusieurs élèves
 // du groupe Débutants (V107).
 export default {
@@ -32,7 +32,7 @@ export default {
     await page.locator('.defilement').evaluate(el => el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' }));
     await pause(3500);
 
-    await legende('Par critère : combien d\'élèves ont l\'exercice acquis, en cours ou non travaillé.', 0);
+    await legende('Par critère : combien d\'élèves ont l\'exercice acquis, en cours, non acquis ou non travaillé.', 0);
     await toucher(page.getByRole('tab', { name: 'Par critère' }), { apres: 1200 });
     await page.locator('section.critere').first().scrollIntoViewIfNeeded();
     await pause(3500);

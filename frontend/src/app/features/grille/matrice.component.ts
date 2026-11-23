@@ -12,7 +12,7 @@ import { SchemaExerciceComponent } from '../../core/schema-exercice.component';
 import { ChargementComponent } from '../../core/chargement.component';
 
 const LIBELLES: Record<string, string> = {
-  NON_ABORDE: 'NT', EN_COURS: 'ECA', ACQUIS: 'A'
+  NON_ABORDE: 'NT', NON_ACQUIS: 'NA', EN_COURS: 'ECA', ACQUIS: 'A'
 };
 
 @Component({
@@ -55,6 +55,7 @@ const LIBELLES: Record<string, string> = {
       <p class="legende secondaire">
         <span class="pastille acquis">A</span> acquis
         <span class="pastille encours">ECA</span> en cours d'acquisition
+        <span class="pastille nonacquis">NA</span> non acquis
         <span class="pastille neant">NT</span> non travaillé
         @if (m.milieuNaturelExclusif) {
           <span class="pastille acquis entrainement">A</span> case en pointillés : entraînement en piscine / fosse
@@ -295,6 +296,7 @@ const LIBELLES: Record<string, string> = {
     }
     .pastille.acquis { background: var(--acquis-clair); color: var(--acquis); }
     .pastille.encours { background: var(--en-cours-clair); color: var(--en-cours); }
+    .pastille.nonacquis { background: var(--non-acquis-clair); color: var(--non-acquis); }
     .pastille.jamais { background: none; }
     .legende .pastille { margin-left: var(--pas); }
     .legende .pastille:first-child { margin-left: 0; }
@@ -373,6 +375,8 @@ const LIBELLES: Record<string, string> = {
     .cellule.encours .statut { color: var(--en-cours); font-weight: 700; }
     .cellule.acquis  { background: var(--acquis-clair); }
     .cellule.acquis  .statut { color: var(--acquis); font-weight: 700; }
+    .cellule.nonacquis { background: var(--non-acquis-clair); }
+    .cellule.nonacquis .statut { color: var(--non-acquis); font-weight: 700; }
     .cellule.neant   .statut { color: var(--craie); }
     .cellule .statut { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
     .sans-exercice { display: block; margin-top: 2px; font-size: .6875rem; font-weight: 400; font-style: italic; color: var(--craie); }
@@ -588,12 +592,14 @@ export class MatriceComponent {
 
   libelleLong(cellule: CelluleMatrice | null): string {
     if (!cellule) return 'jamais noté';
-    return cellule.statut === 'ACQUIS' ? 'acquis' : cellule.statut === 'EN_COURS' ? 'en cours' : 'non travaillé';
+    return cellule.statut === 'ACQUIS' ? 'acquis' : cellule.statut === 'EN_COURS' ? 'en cours'
+      : cellule.statut === 'NON_ACQUIS' ? 'non acquis' : 'non travaillé';
   }
 
   suffixe(cellule: CelluleMatrice | null): string {
     if (!cellule) return 'jamais';
-    return cellule.statut === 'ACQUIS' ? 'acquis' : cellule.statut === 'EN_COURS' ? 'encours' : 'neant';
+    return cellule.statut === 'ACQUIS' ? 'acquis' : cellule.statut === 'EN_COURS' ? 'encours'
+      : cellule.statut === 'NON_ACQUIS' ? 'nonacquis' : 'neant';
   }
 
   cellulePour(ligne: MatriceVue['lignes'][number], seanceId: number) {

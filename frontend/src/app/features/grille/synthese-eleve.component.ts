@@ -13,7 +13,7 @@ const RUBRIQUES: { etat: EtatCompetence; titre: string; vide: string }[] = [
   { etat: 'NT', titre: 'Non travaillées', vide: 'Toutes les compétences ont été travaillées.' }
 ];
 
-const LIBELLES_CRITERE: Record<string, string> = { NON_ABORDE: 'NT', EN_COURS: 'ECA', ACQUIS: 'A' };
+const LIBELLES_CRITERE: Record<string, string> = { NON_ABORDE: 'NT', NON_ACQUIS: 'NA', EN_COURS: 'ECA', ACQUIS: 'A' };
 
 /**
  * Fiche de synthèse d'un élève (choix du club, 2026) : ses compétences

@@ -35,7 +35,7 @@ Depuis « Infos élèves », le lien « Synthèse des compétences du groupe » 
    - Puis un cercle par compétence, avec le même numéro, son nom et son pourcentage.
    - Touchez une part ou un cercle pour descendre au détail de la compétence.
 5. **Acquises** : la date de validation et l'encadrant qui l'a validée.
-6. **En cours d'acquisition** : le nombre de critères acquis et l'état de chacun (A, ECA ou NT non travaillé) ; « reste à valider la compétence » quand tous sont acquis. Au N2 et au N3, l'état à l'entraînement (piscine, fosse) est rappelé sous le critère.
+6. **En cours d'acquisition** : le nombre de critères acquis et l'état de chacun (A, ECA, NA non acquis ou NT non travaillé) ; « reste à valider la compétence » quand tous sont acquis. Au N2 et au N3, l'état à l'entraînement (piscine, fosse) est rappelé sous le critère.
 7. **Non travaillées** : ce qui n'a pas encore été abordé.
 8. Une compétence en retard sur la progression type est signalée.
 9. « Imprimer » donne une version papier ; « ← Fiche de suivi », en haut à gauche, revient à la grille.

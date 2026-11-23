@@ -197,6 +197,7 @@ public class FichePdfService {
         return switch (statut) {
             case "ACQUIS" -> "Acquis";
             case "EN_COURS" -> "En cours";
+            case "NON_ACQUIS" -> "Non acquis";
             default -> "Non travaillé";
         };
     }

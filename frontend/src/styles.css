@@ -62,6 +62,9 @@
   --acquis-clair:  #F0FDF4;
   --en-cours:  #B26B00;
   --en-cours-clair: #FEF3C7;
+  /* NA non acquis : « ça ne va pas du tout », le rouge de .etiquette-etat.danger. */
+  --non-acquis: #B91C1C;
+  --non-acquis-clair: #FEE2E2;
   /* Texte d'une pastille sur --en-cours-clair : 5,7:1, lisible en petit au soleil (--en-cours n'y fait que 3,8:1). */
   --en-cours-texte: #8A5300;
 

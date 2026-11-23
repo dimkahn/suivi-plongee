@@ -1,5 +1,5 @@
 // M8 — Vue d'ensemble d'un élève : matrice et fiche PDF.
-// Tournage du 2026-11-22, légende NT non travaillé (ancien NA) (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-11-23, légende NA non acquis et NT non travaillé (changer cette date dans tous les scénarios les fait tous retourner).
 import { ouvrirGrille } from '../grille.mjs';
 
 export default {

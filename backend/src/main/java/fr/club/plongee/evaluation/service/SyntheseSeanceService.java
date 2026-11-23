@@ -28,7 +28,8 @@ import java.util.stream.Collectors;
 /**
  * Synthèse des notations d'une séance pour un niveau (choix du club, 2026) :
  * ce que chaque élève présent a reçu ce jour-là, et, critère par critère,
- * combien d'élèves en sont à « acquis », « en cours » ou « non abordé ».
+ * combien d'élèves en sont à « acquis », « en cours », « non acquis » ou
+ * « non travaillé ».
  * Lecture seule ; l'état retenu pour un élève et un critère est sa dernière
  * note de la séance (la table est en ajout seul, une correction s'ajoute),
  * et l'état montré est celui de l'exercice noté, pas celui du critère qui en
@@ -51,7 +52,8 @@ public class SyntheseSeanceService {
                                   List<String> commentaires) {}
 
     public record CritereSyntheseVue(Long critereId, String bloc, String regroupement, String savoirFaire,
-                                     int acquis, int enCours, int nonAborde, List<NoteSyntheseVue> notes) {}
+                                     int acquis, int enCours, int nonAcquis, int nonAborde,
+                                     List<NoteSyntheseVue> notes) {}
 
     /**
      * Un élève présent, avec ses notes de la séance (liste vide : pas encore évalué).
@@ -131,6 +133,7 @@ public class SyntheseSeanceService {
                     return new CritereSyntheseVue(c.getId(), b.getIntitule(), b.getRegroupement(), c.getSavoirFaire(),
                             compter(duCritere, StatutAcquisition.ACQUIS),
                             compter(duCritere, StatutAcquisition.EN_COURS),
+                            compter(duCritere, StatutAcquisition.NON_ACQUIS),
                             compter(duCritere, StatutAcquisition.NON_ABORDE),
                             duCritere);
                 })

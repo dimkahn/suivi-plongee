@@ -1,5 +1,5 @@
 // M5 — Corriger une note et retrouver l'historique.
-// Tournage du 2026-11-22, boutons NT non travaillé (ancien NA) (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-11-23, boutons NA non acquis / ECA / A, NT sans note (changer cette date dans tous les scénarios les fait tous retourner).
 import { ouvrirGrille, ouvrirBloc, critere, noter } from '../grille.mjs';
 
 export default {

@@ -29,6 +29,7 @@ import java.util.stream.Collectors;
  * <ul>
  *   <li>critère déjà acquis : il reste acquis, seul le commentaire est ajouté ;</li>
  *   <li>critère en cours : il reste en cours, seul le commentaire est ajouté ;</li>
+ *   <li>critère non acquis : il reste non acquis, seul le commentaire est ajouté ;</li>
  *   <li>critère non abordé (ou jamais noté) : il passe en cours, avec le commentaire.</li>
  * </ul>
  *
@@ -72,9 +73,13 @@ public class NotationGroupeeService {
         this.habilitation = habilitation;
     }
 
-    /** Statut à enregistrer : on ne recule jamais, un critère non abordé passe en cours. */
+    /**
+     * Statut à enregistrer : on ne recule jamais, un critère non abordé passe en
+     * cours ; un « non acquis », jugement de l'encadrant sur l'élève, le reste.
+     */
     static StatutAcquisition statutApres(StatutAcquisition actuel) {
-        return actuel == StatutAcquisition.ACQUIS ? StatutAcquisition.ACQUIS : StatutAcquisition.EN_COURS;
+        if (actuel == StatutAcquisition.ACQUIS || actuel == StatutAcquisition.NON_ACQUIS) return actuel;
+        return StatutAcquisition.EN_COURS;
     }
 
     @Transactional
