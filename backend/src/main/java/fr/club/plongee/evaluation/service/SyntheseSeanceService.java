@@ -167,10 +167,12 @@ public class SyntheseSeanceService {
                 .collect(Collectors.toList());
         GrilleService.ExerciceNoteVue exercice = GrilleService.ExerciceNoteVue.de(derniere);
         String statutExercice = derniere.getStatutExercice() == null ? null : derniere.getStatutExercice().name();
-        String statutAffiche = exercice != null && statutExercice != null ? statutExercice : derniere.getStatut().name();
+        // NT sur la séance : rien de noté ce jour-là, quel que soit l'état d'avant.
+        String statut = derniere.isNonTravaille() ? StatutAcquisition.NON_ABORDE.name() : derniere.getStatut().name();
+        String statutAffiche = exercice != null && statutExercice != null ? statutExercice : statut;
         return new NoteSyntheseVue(derniere.getCursus().getId(), derniere.getCursus().getEleve().nomComplet(),
                 derniere.getCritere().getId(), derniere.getCritere().getBloc().getIntitule(),
-                derniere.getCritere().getSavoirFaire(), derniere.getStatut().name(),
+                derniere.getCritere().getSavoirFaire(), statut,
                 statutExercice, statutAffiche, exercice,
                 derniere.getMoniteur().nomComplet(),
                 derniere.getSaisiPar() == null ? null : derniere.getSaisiPar().nomComplet(),

@@ -155,7 +155,7 @@ Compte : `e2@club.fr` · formats téléphone et ordinateur · 75 s
 6. Référent du groupe ? « Noter au nom de » rattrape la note d'un encadrant : laissez « Moi-même » pour noter à votre nom.
 7. « Au programme » : les compétences que la progression prévoit ce mois-ci.
 8. Si son groupe a préparé la séance, ses exercices s'affichent aussi, chacun avec ses critères à noter juste dessous.
-9. Trois notes, en sigles sur les boutons : NA non acquis, ECA en cours d'acquisition, A acquis. Un thème pas abordé ne se note pas : il reste NT, non travaillé.
+9. En sigles sur les boutons : NA non acquis, ECA en cours d'acquisition, A acquis. NT, non travaillé, annule la note de la séance ou dit que le thème n'a pas été travaillé.
 10. Tiago l'avait noté « en cours » la semaine dernière. Aujourd'hui, il réussit le parcours de surface.
 11. La note porte sur l'exercice réalisé : « 1. Exercice », juste au-dessus des boutons. S'il manque, l'appli le demande au moment de noter.
 12. Une fois l'exercice choisi, les boutons notent l'exercice : NA, ECA ou A.
@@ -187,6 +187,8 @@ Compte : `e2@club.fr` · formats téléphone et ordinateur · 41 s
 6. Et si on se trompe d'état ?
 7. C'était encore hésitant : touchez le bon état, la correction s'ajoute à la suite.
 8. L'erreur et sa correction restent visibles : c'est voulu.
+9. Et si ce critère n'a finalement pas été travaillé ce soir ? Touchez NT, non travaillé.
+10. La note de la séance est annulée : le critère reprend l'état qu'il avait avant.
 
 ### M6 — Valider une compétence
 

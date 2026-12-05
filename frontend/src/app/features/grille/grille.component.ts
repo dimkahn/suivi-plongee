@@ -371,10 +371,10 @@ const cle = (critereId: number, entrainement: boolean) => `${entrainement ? 'e' 
 
       <!-- Les boutons de note n'affichent que les sigles : la légende les explique une fois pour toutes. -->
       <p class="legende-etats" aria-hidden="true">
+        <span><strong>NT</strong> non travaillé à cette séance (annule la note de la séance)</span>
         <span><strong>NA</strong> non acquis</span>
         <span><strong>ECA</strong> en cours d'acquisition</span>
         <span><strong>A</strong> acquis</span>
-        <span>Thème pas abordé : rien à noter, il reste <strong>NT</strong> non travaillé</span>
       </p>
 
       @if (message(); as m) { <div class="alerte" role="status">{{ m }}</div> }
@@ -645,7 +645,8 @@ const cle = (critereId: number, entrainement: boolean) => `${entrainement ? 'e' 
                     } @else if (suivi.enAttente) {
                       <span class="attente">En attente d'envoi</span>
                     } @else if (suivi.parQui) {
-                      <span class="secondaire trace">{{ suivi.parQui }} · {{ suivi.le | dateFr }}</span>
+                      <span class="secondaire trace">{{ suivi.parQui }} · {{ suivi.le | dateFr }}{{
+                        !parExercice && critere.nonTravaille ? ' · non travaillé à cette séance' : '' }}</span>
                     }
                     @if (parExercice) {
                       @if (suivi.commentaire) {
@@ -775,10 +776,10 @@ const cle = (critereId: number, entrainement: boolean) => `${entrainement ? 'e' 
                       @for (choix of (parExercice ? etatsExercice : etats); track choix.valeur) {
                         <button type="button"
                                 [class]="'etat ' + choix.classe"
-                                [class.actif]="suivi.statut === choix.valeur"
+                                [class.actif]="estActif(suivi, critere, choix.valeur, parExercice)"
                                 [class.differe]="suivi.enAttente && suivi.statut === choix.valeur"
                                 [disabled]="!peutSaisir() || (bloc.valide && !parExercice) || suivi.enregistrement"
-                                [attr.aria-pressed]="suivi.statut === choix.valeur"
+                                [attr.aria-pressed]="estActif(suivi, critere, choix.valeur, parExercice)"
                                 [attr.aria-label]="choix.libelle" [title]="choix.libelle"
                                 (click)="noter(bloc, critere, choix.valeur, exo)">
                           {{ choix.court }}
@@ -1387,16 +1388,22 @@ export class GrilleComponent implements OnDestroy {
    * `libelle` reste le nom lu par les lecteurs d'écran et la bulle au survol.
    */
   readonly etats = [
+    { valeur: 'NON_ABORDE' as Statut, libelle: 'Non travaillé', court: 'NT',  classe: 'neant' },
     { valeur: 'NON_ACQUIS' as Statut, libelle: 'Non acquis', court: 'NA',  classe: 'nonacquis' },
     { valeur: 'EN_COURS'   as Statut, libelle: 'En cours',   court: 'ECA', classe: 'encours' },
     { valeur: 'ACQUIS'     as Statut, libelle: 'Acquis',     court: 'A',   classe: 'acquis' }
   ];
 
   /**
-   * NT non travaillé n'est pas un bouton : c'est l'absence de note (choix du
-   * club, 2026-11-23). Les notes « non abordé » d'avant s'affichent ainsi.
+   * Bouton allumé. NT sur la séance (choix du club, 2026-12-05) : le critère a
+   * repris son état d'avant la séance, mais c'est NT qu'on a touché.
    */
-  private readonly nonTravaille = { valeur: 'NON_ABORDE' as Statut, libelle: 'Non travaillé', court: 'NT', classe: 'neant' };
+  estActif(suivi: SuiviAffiche, critere: CritereAffiche, valeur: Statut, parExercice: boolean): boolean {
+    const ntEnregistre = !parExercice && !suivi.enAttente && !suivi.enregistrement && !!critere.nonTravaille
+      && !this.modeEntrainement();
+    if (ntEnregistre) return valeur === 'NON_ABORDE';
+    return suivi.statut === valeur;
+  }
 
   /**
    * Superpose les saisies en attente à la grille venue du serveur. Le moniteur
@@ -1836,6 +1843,7 @@ export class GrilleComponent implements OnDestroy {
 
   /** Sous un exercice de la séance, on note l'exercice : libellés propres. */
   readonly etatsExercice = [
+    { valeur: 'NON_ABORDE' as Statut, libelle: 'Non travaillé', court: 'NT', classe: 'neant' },
     { valeur: 'NON_ACQUIS' as Statut, libelle: 'Non acquis', court: 'NA', classe: 'nonacquis' },
     { valeur: 'EN_COURS'   as Statut, libelle: 'En cours d\'acquisition', court: 'ECA', classe: 'encours' },
     { valeur: 'ACQUIS'     as Statut, libelle: 'Acquis', court: 'A', classe: 'acquis' }
@@ -1908,7 +1916,7 @@ export class GrilleComponent implements OnDestroy {
 
   /** Sigle d'un état (NT / NA / ECA / A), comme sur les boutons de note. */
   sigleStatut(statut: Statut): string {
-    return [this.nonTravaille, ...this.etatsExercice].find(e => e.valeur === statut)?.court ?? '';
+    return this.etatsExercice.find(e => e.valeur === statut)?.court ?? '';
   }
 
   /** L'exercice noté est-il celui sur lequel portera la prochaine note ? */
@@ -2170,23 +2178,32 @@ export class GrilleComponent implements OnDestroy {
    */
   async noter(bloc: BlocAffiche, critere: CritereAffiche, statut: Statut,
               exo: ExerciceGrilleVue | null = null): Promise<void> {
-    // Noté sous un exercice de la séance : la note porte sur cet exercice.
-    this.imposerExercice(bloc, critere, exo);
-    // Rien de nouveau si l'exercice noté a déjà cet état.
-    const etat = this.etatDeLaCible(bloc, critere);
-    if (etat?.le && etat.statut === statut) return;
-    // Rien de nouveau : même état, sur le même exercice que la dernière note.
-    // (Un autre exercice, ou un exercice d'initiation acquis sur un critère en cours, se note toujours.)
+    // NT « non travaillé » (choix du club, 2026-12-05) : porte sur le critère et la
+    // séance, sans exercice ; il annule ce qui a été noté sur la séance.
+    const nt = statut === 'NON_ABORDE';
     const actif = this.suiviActif(critere);
-    const memeExercice = (a: ExerciceNoteVue | null, b: ExerciceNoteVue | null) =>
-      (a?.id ?? null) === (b?.id ?? null) && (a?.id != null || (a?.intitule ?? null) === (b?.intitule ?? null));
-    if (memeExercice(this.exerciceNote(bloc, critere), actif.exercice)
-        && (actif.statutExercice ?? actif.statut) === statut) return;
+    if (nt) {
+      // Jamais noté, ou NT déjà enregistré : rien à annuler, rien à enregistrer.
+      if (!actif.le && !actif.enAttente && !actif.enregistrement) return;
+      if (critere.nonTravaille && !actif.enAttente && !actif.enregistrement && !this.modeEntrainement()) return;
+    } else {
+      // Noté sous un exercice de la séance : la note porte sur cet exercice.
+      this.imposerExercice(bloc, critere, exo);
+      // Rien de nouveau si l'exercice noté a déjà cet état.
+      const etat = this.etatDeLaCible(bloc, critere);
+      if (etat?.le && etat.statut === statut) return;
+      // Rien de nouveau : même état, sur le même exercice que la dernière note.
+      // (Un autre exercice, ou un exercice d'initiation acquis sur un critère en cours, se note toujours.)
+      const memeExercice = (a: ExerciceNoteVue | null, b: ExerciceNoteVue | null) =>
+        (a?.id ?? null) === (b?.id ?? null) && (a?.id != null || (a?.intitule ?? null) === (b?.intitule ?? null));
+      if (memeExercice(this.exerciceNote(bloc, critere), actif.exercice)
+          && (actif.statutExercice ?? actif.statut) === statut) return;
+    }
 
     const seance = this.seances().find(s => s.id === this.seanceId()) ?? null;
     const entrainement = this.estEntrainement(seance?.id ?? null);
 
-    if (!bloc.evaluationTransverse && !seance) {
+    if ((nt || !bloc.evaluationTransverse) && !seance) {
       this.message.set('Choisissez d’abord la séance évaluée.');
       return;
     }
@@ -2200,7 +2217,7 @@ export class GrilleComponent implements OnDestroy {
     }
     // Note sans exercice sur un critère qui en a : on ouvre le choix de
     // l'exercice, et la note part dès qu'un exercice est choisi.
-    const sansExercice = this.refusSansExercice(bloc, critere, statut);
+    const sansExercice = nt ? null : this.refusSansExercice(bloc, critere, statut);
     if (sansExercice) {
       this.ouvrirChoixExercice(bloc, critere, sansExercice);
       this.noteEnSuspens = { critere, statut };
@@ -2208,7 +2225,7 @@ export class GrilleComponent implements OnDestroy {
     }
 
     this.message.set(null);
-    const exercice = this.exerciceNote(bloc, critere);
+    const exercice = nt ? null : this.exerciceNote(bloc, critere);
     const saisie = await this.file.empiler({
       cursusId: Number(this.id()),
       critereId: critere.id,
@@ -2373,7 +2390,7 @@ export class GrilleComponent implements OnDestroy {
   }
 
   libelleStatut(statut: string): string {
-    return [this.nonTravaille, ...this.etats].find(e => e.valeur === statut)?.libelle ?? statut;
+    return this.etats.find(e => e.valeur === statut)?.libelle ?? statut;
   }
 
   /**

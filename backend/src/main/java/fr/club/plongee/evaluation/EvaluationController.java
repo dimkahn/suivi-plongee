@@ -155,8 +155,10 @@ public class EvaluationController {
         regles.delivrer(cursusId, numeroBrevet, auteur);
     }
 
+    /** Un NT « non travaillé » se montre tel qu'il a été saisi, pas avec l'état d'avant la séance qu'il porte. */
     private EvaluationVue vue(Evaluation e) {
-        return new EvaluationVue(e.getId(), e.getCritere().getId(), e.getStatut().name(),
+        return new EvaluationVue(e.getId(), e.getCritere().getId(),
+                e.isNonTravaille() ? StatutAcquisition.NON_ABORDE.name() : e.getStatut().name(),
                 e.getCommentaire(), e.getDateEvaluation(), e.getMoniteur().nomComplet(),
                 e.getSaisiPar() == null ? null : e.getSaisiPar().nomComplet(),
                 e.isEntrainement(), GrilleService.ExerciceNoteVue.de(e),

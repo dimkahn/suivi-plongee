@@ -40,7 +40,7 @@ export async function choisirExercice({ page, pause, toucher }, intitule) {
 }
 
 /**
- * Touche l'état voulu (« Non acquis », « En cours », « Acquis ») d'un critère
+ * Touche l'état voulu (« Non travaillé », « Non acquis », « En cours », « Acquis ») d'un critère
  * et attend l'enregistrement. Au N1, la note porte sur un exercice (choix du
  * club, 2026) : `exercice` est l'intitulé de l'exercice réalisé, choisi dans
  * la fenêtre qui s'ouvre ; seul un exercice de maîtrise rend le critère acquis.

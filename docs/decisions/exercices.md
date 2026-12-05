@@ -26,7 +26,19 @@ Historique des choix. Les règles en vigueur sont dans `.claude/rules/exercices.
   - notation groupée : un critère NA **reste NA** (seul le commentaire s'ajoute), pour ne pas effacer le jugement d'un encadrant par une note de groupe ;
   - synthèse des notes : compteur « non acquis » à part (`CritereSyntheseVue.nonAcquis`) ; fiche PDF : « Non acquis ».
 - **Écarté :** un bouton NT qui enregistrerait une note « non travaillé ».
-- **Conséquences :** plus de bouton pour revenir à NT après une erreur : un commentaire la signale. Le chantier « import du classeur » n'a plus à créer le statut NA. Reste à reporter dans `.claude/rules/exercices.md` (fichier protégé, non modifiable par l'IA) : « Boutons de note en sigles NA (non acquis) / ECA / A ; NT non travaillé = pas de note » ; et dans `.claude/rules/evaluation.md`, notation groupée : « non acquis reste non acquis », et le compteur « non acquis » de la synthèse ; dans `CLAUDE.md`, chantier 1 : le statut NA existe.
+- **Conséquences :** le chantier « import du classeur » n'a plus à créer le statut NA. Le bouton NT est revenu le 2026-12-05 (section suivante).
+
+## NT sur une séance : annuler la note, ou dire « pas travaillé » (choix révisé)
+
+- **Date :** 2026-12-05. Précision du club : NT sert soit à annuler une note donnée sur une séance, soit à indiquer que le thème n'y a pas été travaillé.
+- **Décision :**
+  - boutons **NT / NA / ECA / A** ; NT porte sur le **critère et la séance choisie**, jamais sur un exercice (même si un exercice est choisi) ;
+  - la table restant en ajout seul, NT ajoute une ligne `non_travaille = true` (V99_19) dont `statut` est l'**état d'avant la séance** : la dernière note du critère prise hors de cette séance (`EvaluationService.etatSansLaSeance`), `NON_ABORDE` s'il n'y en a pas. L'état courant (dernière ligne) reste donc juste sans changer ses requêtes ;
+  - les notes du critère prises **avant** le NT sur la même séance (même suivi : milieu naturel ou entraînement) sont **annulées** : exclues de l'état des exercices (`etatsExercices`), des exercices de maîtrise acquis (validation, obligatoires : `EvaluationRepository.PAS_ANNULEE`) et de la vue globale (la case de la séance redevient vide). Une note prise après le NT sur la même séance compte de nouveau ;
+  - l'historique garde tout et montre le NT tel que saisi (« Non travaillé ») ; la synthèse de la séance le compte en NT ; la grille allume NT (`CritereVue.nonTravaille`) et écrit « non travaillé à cette séance » sous le critère ;
+  - grille : critère jamais noté, NT ne fait rien (rien à annuler, rien à enregistrer) ; NT exige une séance.
+- **Écarté :** NT par exercice (annuler une seule note d'exercice) : l'état du critère, calculé à chaque note, ne se recalcule pas sans rejouer toute la séance.
+- **Conséquences :** une ancienne note « non abordé » (avant V99_19) reste un simple état (`non_travaille = false`). Une note en attente sur un téléphone affiche NT jusqu'à l'envoi, puis l'état d'avant la séance. Reste à reporter, dans les fichiers protégés (non modifiables par l'IA) : `.claude/rules/exercices.md` : « Boutons de note en sigles NT / NA / ECA / A ; NT annule les notes du critère sur la séance (`non_travaille`, état d'avant la séance) » ; `.claude/rules/evaluation.md`, notation groupée : « non acquis reste non acquis », compteur « non acquis » de la synthèse, NT compté en NT ; `CLAUDE.md`, chantier 1 : le statut NA existe.
 
 ## Base d'exercices par compétence
 

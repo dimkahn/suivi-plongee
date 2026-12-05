@@ -62,7 +62,9 @@ public class GrilleService {
                              /** Accords des encadrants du groupe pour valider ce critère seul. */
                              List<AccordVue> accords,
                              /** Exercices de maîtrise obligatoires de ce critère pas encore acquis. */
-                             List<String> maitriseAttendue) {}
+                             List<String> maitriseAttendue,
+                             /** La dernière note est un NT « non travaillé » sur sa séance (statut : l'état d'avant). */
+                             boolean nonTravaille) {}
 
     public record ValidationCritereVue(LocalDate le, String par) {}
 
@@ -459,8 +461,11 @@ public class GrilleService {
      */
     private Map<Long, List<EtatExerciceVue>> etatsExercices(Long cursusId) {
         Map<Long, Map<String, Evaluation>> dernieres = new java.util.HashMap<>();
-        evaluationService.historiqueCursus(cursusId).stream()
+        List<Evaluation> historique = evaluationService.historiqueCursus(cursusId);
+        java.util.Set<Long> annulees = EvaluationService.annuleesParNonTravaille(historique);
+        historique.stream()
                 .filter(e -> e.getExercice() != null || e.getExerciceLibre() != null)
+                .filter(e -> !annulees.contains(e.getId()))
                 .sorted(java.util.Comparator.comparing(Evaluation::getId))
                 .forEach(e -> dernieres.computeIfAbsent(e.getCritere().getId(), k -> new java.util.LinkedHashMap<>())
                         .put((e.isEntrainement() ? "e" : "n")
@@ -494,7 +499,7 @@ public class GrilleService {
                 etatsExercices,
                 validation == null ? null
                         : new ValidationCritereVue(validation.getDateValidation(), validation.getMoniteur().nomComplet()),
-                accords, maitriseAttendue);
+                accords, maitriseAttendue, e != null && e.isNonTravaille());
     }
 
     private static String nom(StatutAcquisition statut) {
@@ -511,7 +516,11 @@ public class GrilleService {
         Cursus cursus = cursusRepository.chargerComplet(cursusId)
                 .orElseThrow(() -> new RessourceIntrouvableException("Cursus introuvable"));
 
-        Map<Long, List<Evaluation>> parCritere = evaluationService.historiqueCursus(cursusId).stream()
+        // Une séance passée en NT n'a plus de note : ni les notes annulées, ni la ligne NT elle-même.
+        List<Evaluation> toutes = evaluationService.historiqueCursus(cursusId);
+        java.util.Set<Long> annulees = EvaluationService.annuleesParNonTravaille(toutes);
+        Map<Long, List<Evaluation>> parCritere = toutes.stream()
+                .filter(e -> !e.isNonTravaille() && !annulees.contains(e.getId()))
                 .collect(Collectors.groupingBy(e -> e.getCritere().getId()));
 
         List<LigneMatriceVue> lignes = new ArrayList<>();

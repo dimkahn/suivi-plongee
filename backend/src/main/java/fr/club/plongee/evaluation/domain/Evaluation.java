@@ -97,6 +97,21 @@ public class Evaluation {
     private ExerciceCompetence exercice;
 
     /**
+     * NT « non travaillé » sur la séance : annule les notes de ce critère prises
+     * avant elle sur la même séance ; {@link #statut} est l'état d'avant la séance.
+     */
+    @Column(nullable = false)
+    private boolean nonTravaille;
+
+    public boolean isNonTravaille() {
+        return nonTravaille;
+    }
+
+    public void setNonTravaille(boolean nonTravaille) {
+        this.nonTravaille = nonTravaille;
+    }
+
+    /**
      * État de l'exercice noté, tel que saisi par le moniteur ; null sans
      * exercice. {@link #statut} est l'état du critère qui en découle : un
      * exercice d'initiation acquis laisse le critère en cours.

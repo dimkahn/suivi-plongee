@@ -17,9 +17,10 @@ questions:
 - Pourquoi je ne peux pas ajouter un autre exercice sur un critère déjà noté ?
 - Comment noter les critères d'un exercice de la séance ?
 - Pourquoi les boutons montrent « ECA » alors que le critère est acquis ?
-- Que veulent dire NA, ECA et A sur les boutons ?
+- Que veulent dire NT, NA, ECA et A sur les boutons ?
 - Que veut dire NT ?
 - Comment noter qu'un critère n'a pas été travaillé ?
+- Comment annuler la note d'une séance ?
 - Comment noter qu'un élève n'y arrive pas du tout ?
 - Où voir si une compétence est acquise ?
 - Pourquoi un exercice de maîtrise réussi en fosse ne valide pas le critère d'un N2 ou d'un N3 ?
@@ -32,14 +33,14 @@ questions:
 ---
 Ouvrez la grille de l'élève depuis « Infos élèves », choisissez la séance du jour, puis touchez l'état de chaque critère travaillé : **NA** (non acquis : « ça ne va pas du tout »), **ECA** (en cours d'acquisition) ou **A** (acquis). Sur les boutons, seuls les sigles s'affichent, pour tenir sur un téléphone ; la légende est rappelée en haut de la fiche.
 
-Un thème pas abordé pendant la séance ne se note pas : on n'enregistre rien, et le critère reste **NT** (non travaillé), comme dans le classeur du club. Les anciennes notes « non abordé » s'affichent NT.
+**NT** (non travaillé à cette séance) sert à deux choses, comme dans le classeur du club : **annuler** une note donnée par erreur sur la séance choisie, ou **dire** que le thème n'y a pas été travaillé. Le critère reprend alors l'état qu'il avait avant cette séance (NT s'il n'avait jamais été noté) ; NT reste allumé, et « non travaillé à cette séance » s'affiche sous le critère. NT porte sur tout le critère pour cette séance, même si un exercice est choisi : les notes d'exercices prises sur la séance sont annulées aussi. Un critère jamais noté n'a rien à annuler : toucher NT ne change rien.
 
 ## Pas à pas
 
 1. Dans « Infos élèves », touchez le nom de l'élève : sa grille s'ouvre.
 2. Choisissez la séance du jour en haut de la grille.
 3. Ouvrez la compétence : à droite de chaque critère (dessous sur téléphone), « 1. Exercice » permet de choisir l'exercice fait par l'élève pour ce critère (déjà choisi s'il est au programme de la séance ; encadré en pointillés orange tant qu'il reste à choisir). Seuls les exercices qui travaillent ce critère sont proposés : « Gréage et dégréage » propose 1.1, 1.3, 1.6 et 1.7.
-4. Juste en dessous, « 2. Note de l'exercice » : touchez l'état de **l'exercice** : NA (non acquis), ECA (en cours d'acquisition) ou A (acquis). Les boutons montrent où en est l'élève dans cet exercice (sa dernière note sur cet exercice), pas l'état du critère.
+4. Juste en dessous, « 2. Note de l'exercice » : touchez l'état de **l'exercice** : NA (non acquis), ECA (en cours d'acquisition) ou A (acquis) ; NT annule ce qui a été noté sur ce critère pendant la séance. Les boutons montrent où en est l'élève dans cet exercice (sa dernière note sur cet exercice), pas l'état du critère.
 5. Votre nom et la date s'affichent sous le critère, puis « Critère : … », l'état du critère qui en découle. L'état de la compétence (non travaillée, en cours d'acquisition, acquise) est rappelé en pastille à côté de son titre.
 6. L'élève a fait plusieurs exercices sur le même critère ? Touchez « + Noter un autre exercice », choisissez-le et notez-le à son tour. Sous « 1. Exercice », « Exercices déjà notés » les garde tous, chacun avec son état (NA, ECA, A) : touchez-en un pour le noter de nouveau.
 7. Un exercice fait sur place, ni dans la liste ni au programme de la séance ? En bas de la liste des exercices, « Autre exercice (hors liste) » : écrivez son intitulé, touchez sa phase (initiation, perfectionnement ou maîtrise), puis « Noter cet exercice », et notez-le.

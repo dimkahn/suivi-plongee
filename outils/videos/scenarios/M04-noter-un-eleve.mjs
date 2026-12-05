@@ -1,5 +1,5 @@
 // M4 — Noter un élève pendant la séance.
-// Tournage du 2026-11-23, boutons NA non acquis / ECA / A, NT sans note (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-12-05, boutons NT / NA / ECA / A (changer cette date dans tous les scénarios les fait tous retourner).
 import { ouvrirGrille, critere, noter, choisirExercice } from '../grille.mjs';
 
 export default {
@@ -29,7 +29,7 @@ export default {
     await toucher(page.getByRole('button', { name: /^Ouvrir (les \d+ compétences|la compétence) au programme$/ }), { apres: 1200 });
     await legende('Si son groupe a préparé la séance, ses exercices s\'affichent aussi, chacun avec ses critères à noter juste dessous.', 4500);
 
-    await legende('Trois notes, en sigles sur les boutons : NA non acquis, ECA en cours d\'acquisition, A acquis. Un thème pas abordé ne se note pas : il reste NT, non travaillé.', 0);
+    await legende('En sigles sur les boutons : NA non acquis, ECA en cours d\'acquisition, A acquis. NT, non travaillé, annule la note de la séance ou dit que le thème n\'a pas été travaillé.', 0);
     await critere(page, 'Palmage dorsal').scrollIntoViewIfNeeded();
     await pause(2500);
     await legende('Tiago l\'avait noté « en cours » la semaine dernière. Aujourd\'hui, il réussit le parcours de surface.', 0);

@@ -1,4 +1,7 @@
-/** NON_ABORDE : NT non travaillé (pas de note) ; NON_ACQUIS : NA non acquis. */
+/**
+ * NON_ABORDE : NT non travaillé (jamais noté ; noté sur une séance, il annule ce
+ * qui y a été noté) ; NON_ACQUIS : NA non acquis.
+ */
 export type Statut = 'NON_ABORDE' | 'NON_ACQUIS' | 'EN_COURS' | 'ACQUIS';
 
 export interface Session {
@@ -103,6 +106,11 @@ export interface CritereVue {
   accords?: AccordValidationVue[];
   /** Exercices de maîtrise obligatoires de ce critère pas encore acquis. */
   maitriseAttendue?: string[];
+  /**
+   * La dernière note est un NT « non travaillé » sur sa séance : `statut` est
+   * l'état d'avant cette séance. Absent d'une grille mise en cache avant son arrivée.
+   */
+  nonTravaille?: boolean;
 }
 
 export interface EtatExerciceVue {

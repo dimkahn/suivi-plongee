@@ -216,10 +216,11 @@ class BaseExercicesTest {
                     {"critereId":%d,"seanceId":%d,"statut":"%s","exerciceId":%s}""";
             JsonNode refus = envoyer("POST", url, moniteur, note.formatted(critere, seanceId, "ACQUIS", "null"), 422);
             assertThat(refus.get("detail").asText()).contains("exercice de maîtrise").contains("(1.7)");
-            // Une note sur un exercice, même « non abordé », met le critère en cours.
-            JsonNode nonAborde = envoyer("POST", url, moniteur,
-                    note.formatted(critere, seanceId, "NON_ABORDE", parNumero.get("1.1")), 201);
-            assertThat(nonAborde.get("statut").asText()).isEqualTo("EN_COURS");
+            // Une note sur un exercice, même « non acquis », met le critère en cours.
+            // (« Non abordé » est devenu NT, qui ne note rien : NonTravailleTest.)
+            JsonNode nonAcquis = envoyer("POST", url, moniteur,
+                    note.formatted(critere, seanceId, "NON_ACQUIS", parNumero.get("1.1")), 201);
+            assertThat(nonAcquis.get("statut").asText()).isEqualTo("EN_COURS");
             // Exercice de perfectionnement acquis : c'est l'exercice qui est acquis, le critère reste en cours.
             JsonNode perfectionnement = envoyer("POST", url, moniteur,
                     note.formatted(critere, seanceId, "ACQUIS", parNumero.get("1.6")), 201);
@@ -285,7 +286,7 @@ class BaseExercicesTest {
             JsonNode critereApres = apres.get("blocs").get(0).get("criteres").get(0);
             assertThat(critereApres.get("statut").asText()).isEqualTo("ACQUIS");
             // État de chaque exercice (sa dernière note), pour noter sous les exercices de la séance :
-            // 1.1 noté non abordé puis en cours ; la note sans exercice n'y figure pas.
+            // 1.1 noté non acquis puis en cours ; la note sans exercice n'y figure pas.
             Map<Long, String> parExercice = new HashMap<>();
             for (JsonNode x : critereApres.get("etatsExercices")) {
                 assertThat(x.get("entrainement").asBoolean()).isFalse();
