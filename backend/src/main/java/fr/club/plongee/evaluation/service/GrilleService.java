@@ -465,7 +465,8 @@ public class GrilleService {
         java.util.Set<Long> annulees = EvaluationService.annuleesParNonTravaille(historique);
         historique.stream()
                 .filter(e -> e.getExercice() != null || e.getExerciceLibre() != null)
-                .filter(e -> !annulees.contains(e.getId()))
+                // Un exercice passé en NT reprend sa note d'avant (ou rien) : ni la note annulée, ni le NT.
+                .filter(e -> !e.isNonTravaille() && !annulees.contains(e.getId()))
                 .sorted(java.util.Comparator.comparing(Evaluation::getId))
                 .forEach(e -> dernieres.computeIfAbsent(e.getCritere().getId(), k -> new java.util.LinkedHashMap<>())
                         .put((e.isEntrainement() ? "e" : "n")
@@ -499,7 +500,7 @@ public class GrilleService {
                 etatsExercices,
                 validation == null ? null
                         : new ValidationCritereVue(validation.getDateValidation(), validation.getMoniteur().nomComplet()),
-                accords, maitriseAttendue, e != null && e.isNonTravaille());
+                accords, maitriseAttendue, e != null && e.isNonTravaille() && ExerciceNoteVue.de(e) == null);
     }
 
     private static String nom(StatutAcquisition statut) {
@@ -516,11 +517,13 @@ public class GrilleService {
         Cursus cursus = cursusRepository.chargerComplet(cursusId)
                 .orElseThrow(() -> new RessourceIntrouvableException("Cursus introuvable"));
 
-        // Une séance passée en NT n'a plus de note : ni les notes annulées, ni la ligne NT elle-même.
+        // Une séance passée en NT n'a plus de note : ni les notes annulées, ni la ligne NT
+        // elle-même. Le NT d'un exercice reste visible : il porte l'état recalculé du critère.
         List<Evaluation> toutes = evaluationService.historiqueCursus(cursusId);
         java.util.Set<Long> annulees = EvaluationService.annuleesParNonTravaille(toutes);
         Map<Long, List<Evaluation>> parCritere = toutes.stream()
-                .filter(e -> !e.isNonTravaille() && !annulees.contains(e.getId()))
+                .filter(e -> !annulees.contains(e.getId()))
+                .filter(e -> !e.isNonTravaille() || e.getExercice() != null || e.getExerciceLibre() != null)
                 .collect(Collectors.groupingBy(e -> e.getCritere().getId()));
 
         List<LigneMatriceVue> lignes = new ArrayList<>();

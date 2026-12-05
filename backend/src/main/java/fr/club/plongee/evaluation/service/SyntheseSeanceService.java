@@ -160,7 +160,12 @@ public class SyntheseSeanceService {
     }
 
     private static NoteSyntheseVue vue(List<Evaluation> notesDuCritere) {
-        Evaluation derniere = notesDuCritere.getLast();
+        // Dernière note restée valable de la séance ; s'il n'en reste aucune, le dernier NT.
+        java.util.Set<Long> annulees = EvaluationService.annuleesParNonTravaille(notesDuCritere);
+        List<Evaluation> restantes = notesDuCritere.stream()
+                .filter(e -> !e.isNonTravaille() && !annulees.contains(e.getId()))
+                .toList();
+        Evaluation derniere = restantes.isEmpty() ? notesDuCritere.getLast() : restantes.getLast();
         List<String> commentaires = notesDuCritere.stream()
                 .map(Evaluation::getCommentaire)
                 .filter(Objects::nonNull).map(String::trim).filter(t -> !t.isEmpty())

@@ -76,6 +76,8 @@ interface EnVol {
  */
 function statutDuCritere(demande: Statut, actuel: Statut, exercice: ExerciceNoteVue | null,
                          critereAMaitrise: boolean): Statut {
+  // NT sur un exercice : le serveur rejoue les notes restantes ; d'ici là, rien ne bouge.
+  if (demande === 'NON_ABORDE' && exercice) return actuel;
   if (!exercice || (!critereAMaitrise && exercice.id != null)) return demande;
   if (exercice.phase === 'MAITRISE' && demande !== 'NON_ABORDE') return demande;
   if (actuel === 'ACQUIS') return 'ACQUIS';
@@ -2178,14 +2180,17 @@ export class GrilleComponent implements OnDestroy {
    */
   async noter(bloc: BlocAffiche, critere: CritereAffiche, statut: Statut,
               exo: ExerciceGrilleVue | null = null): Promise<void> {
-    // NT « non travaillé » (choix du club, 2026-12-05) : porte sur le critère et la
-    // séance, sans exercice ; il annule ce qui a été noté sur la séance.
+    // NT « non travaillé » (choix du club, 2026-12) : annule ce qui a été noté sur la
+    // séance, pour l'exercice choisi, ou pour tout le critère sans exercice.
     const nt = statut === 'NON_ABORDE';
     const actif = this.suiviActif(critere);
     if (nt) {
+      this.imposerExercice(bloc, critere, exo);
+      const etat = this.etatDeLaCible(bloc, critere) ?? actif;
       // Jamais noté, ou NT déjà enregistré : rien à annuler, rien à enregistrer.
-      if (!actif.le && !actif.enAttente && !actif.enregistrement) return;
-      if (critere.nonTravaille && !actif.enAttente && !actif.enregistrement && !this.modeEntrainement()) return;
+      if (!etat.le && !etat.enAttente && !etat.enregistrement) return;
+      if (!this.exerciceNote(bloc, critere) && critere.nonTravaille && !actif.enAttente && !actif.enregistrement
+          && !this.modeEntrainement()) return;
     } else {
       // Noté sous un exercice de la séance : la note porte sur cet exercice.
       this.imposerExercice(bloc, critere, exo);
@@ -2225,7 +2230,7 @@ export class GrilleComponent implements OnDestroy {
     }
 
     this.message.set(null);
-    const exercice = nt ? null : this.exerciceNote(bloc, critere);
+    const exercice = this.exerciceNote(bloc, critere);
     const saisie = await this.file.empiler({
       cursusId: Number(this.id()),
       critereId: critere.id,

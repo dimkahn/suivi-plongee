@@ -149,10 +149,10 @@ public class EvaluationService {
         }
 
         boolean entrainement = estEntrainement(cursus.getReferentiel(), seance);
-        // NT sur une séance : porte sur le critère, quel que soit l'exercice choisi.
+        // NT sur une séance : porte sur l'exercice choisi, ou sur tout le critère sans exercice.
         boolean nonTravaille = notation.statut() == StatutAcquisition.NON_ABORDE && seance != null;
-        ExerciceCompetence exercice = nonTravaille ? null : exercice(notation.exerciceId(), critere);
-        ExerciceLibre libre = exercice == null && !nonTravaille
+        ExerciceCompetence exercice = exercice(notation.exerciceId(), critere);
+        ExerciceLibre libre = exercice == null
                 ? exerciceLibre(notation.exerciceLibre(), notation.phaseLibre(), seance, critere) : null;
         PhaseExercice phase = exercice != null ? exercice.getPhase() : libre != null ? libre.phase() : null;
         StatutAcquisition actuel = evaluations
@@ -173,57 +173,92 @@ public class EvaluationService {
         e.setSeance(seance);
         e.setMoniteur(moniteur);          // l'auteur connecté, ou celui qu'un référent remplace
         if (moniteur != saisiPar) e.setSaisiPar(saisiPar);
-        // Un exercice libre suit toujours la règle des phases : le moniteur
-        // l'a relié au critère et lui a donné sa phase.
-        e.setStatut(nonTravaille ? etatSansLaSeance(cursus, critere, entrainement, seance)
-                : statutDuCritere(notation.statut(), actuel, phase, !deMaitrise.isEmpty() || libre != null));
         e.setStatutExercice(phase == null ? null : notation.statut());
         e.setNonTravaille(nonTravaille);
         if (libre != null) {
             e.setExerciceLibre(libre.intitule());
             e.setPhaseExercice(libre.phase());
         }
+        e.setEntrainement(entrainement);
+        e.setExercice(exercice);
+        // Un exercice libre suit toujours la règle des phases : le moniteur
+        // l'a relié au critère et lui a donné sa phase.
+        e.setStatut(nonTravaille ? etatApresNonTravaille(e, !deMaitrise.isEmpty())
+                : statutDuCritere(notation.statut(), actuel, phase, !deMaitrise.isEmpty() || libre != null));
         e.setCommentaire(notation.commentaire());
         e.setDateEvaluation(notation.dateEvaluation() != null
                 ? notation.dateEvaluation()
                 : (seance != null ? seance.getDateSeance() : LocalDate.now()));
         e.setReferenceClient(notation.referenceClient());
-        e.setEntrainement(entrainement);
-        e.setExercice(exercice);
         return evaluations.save(e);
     }
 
     /**
-     * NT « non travaillé » sur une séance (choix du club, 2026-12-05) : annule
-     * les notes du critère sur cette séance, ou dit seulement que le thème n'y a
-     * pas été travaillé. Le critère reprend l'état de sa dernière note prise
-     * hors de cette séance (une ligne NT d'une autre séance porte déjà le sien).
+     * NT « non travaillé » sur une séance (choix du club, 2026-12-05) : sur un
+     * exercice, annule ses notes de la séance ; sans exercice, celles de tout le
+     * critère, ou dit seulement que le thème n'y a pas été travaillé. L'état du
+     * critère est recalculé en rejouant ses notes restantes dans l'ordre.
      */
-    private StatutAcquisition etatSansLaSeance(Cursus cursus, Critere critere, boolean entrainement, Seance seance) {
-        return evaluations.horsSeance(cursus.getId(), critere.getId(), entrainement, seance.getId()).stream()
-                .findFirst()
-                .map(Evaluation::getStatut)
-                .orElse(StatutAcquisition.NON_ABORDE);
+    private StatutAcquisition etatApresNonTravaille(Evaluation nt, boolean critereAMaitrise) {
+        List<Evaluation> notes = new java.util.ArrayList<>(evaluations
+                .historique(nt.getCursus().getId(), nt.getCritere().getId()).stream()
+                .filter(x -> x.isEntrainement() == nt.isEntrainement())
+                .sorted(java.util.Comparator.comparing(Evaluation::getId))
+                .toList());
+        notes.add(nt);
+        return rejouer(notes, annuleesParNonTravaille(notes), critereAMaitrise);
     }
 
     /**
-     * Ids des notes annulées par un NT : celles du même critère, de la même
-     * séance et du même suivi (milieu naturel ou entraînement), prises avant lui.
+     * État d'un critère d'après ses notes (un seul suivi, dans l'ordre de
+     * saisie), sans les notes annulées ni les NT : même règle des phases qu'à la
+     * saisie ({@link #statutDuCritere}).
+     */
+    static StatutAcquisition rejouer(List<Evaluation> notes, java.util.Set<Long> annulees, boolean critereAMaitrise) {
+        StatutAcquisition etat = StatutAcquisition.NON_ABORDE;
+        for (Evaluation x : notes) {
+            if (x.isNonTravaille() || annulees.contains(x.getId())) continue;
+            PhaseExercice phase = x.phaseDeLExercice();
+            etat = phase != null && x.getStatutExercice() != null
+                    ? statutDuCritere(x.getStatutExercice(), etat, phase, critereAMaitrise || x.getExerciceLibre() != null)
+                    : x.getStatut();
+        }
+        return etat;
+    }
+
+    /**
+     * Ids des notes annulées par un NT : du même critère, de la même séance et
+     * du même suivi (milieu naturel ou entraînement), prises avant lui, et du
+     * même exercice si le NT en porte un. Un NT pas encore enregistré (sans id)
+     * vient après toutes les autres.
      */
     public static java.util.Set<Long> annuleesParNonTravaille(List<Evaluation> notes) {
         java.util.Set<Long> annulees = new java.util.HashSet<>();
         for (Evaluation nt : notes) {
             if (!nt.isNonTravaille()) continue;
             for (Evaluation e : notes) {
-                if (e.getId() < nt.getId() && e.getSeance() != null
+                if (e != nt && e.getId() != null && (nt.getId() == null || e.getId() < nt.getId())
+                        && e.getSeance() != null
                         && e.getSeance().getId().equals(nt.getSeance().getId())
                         && e.getCritere().getId().equals(nt.getCritere().getId())
-                        && e.isEntrainement() == nt.isEntrainement()) {
+                        && e.isEntrainement() == nt.isEntrainement()
+                        && memeExercice(e, nt)) {
                     annulees.add(e.getId());
                 }
             }
         }
         return annulees;
+    }
+
+    /** {@code nt} sans exercice vise tout le critère ; sinon, seulement les notes de son exercice. */
+    private static boolean memeExercice(Evaluation e, Evaluation nt) {
+        if (nt.getExercice() != null) {
+            return e.getExercice() != null && e.getExercice().getId().equals(nt.getExercice().getId());
+        }
+        if (nt.getExerciceLibre() != null) {
+            return e.getExercice() == null && nt.getExerciceLibre().equals(e.getExerciceLibre());
+        }
+        return true;
     }
 
     /**

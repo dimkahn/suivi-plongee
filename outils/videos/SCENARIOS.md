@@ -187,8 +187,8 @@ Compte : `e2@club.fr` · formats téléphone et ordinateur · 41 s
 6. Et si on se trompe d'état ?
 7. C'était encore hésitant : touchez le bon état, la correction s'ajoute à la suite.
 8. L'erreur et sa correction restent visibles : c'est voulu.
-9. Et si ce critère n'a finalement pas été travaillé ce soir ? Touchez NT, non travaillé.
-10. La note de la séance est annulée : le critère reprend l'état qu'il avait avant.
+9. Et si cet exercice n'a finalement pas été fait ce soir ? Touchez NT, non travaillé.
+10. La note de l'exercice sur la séance est annulée : il reprend sa note d'avant, et le critère est recalculé.
 
 ### M6 — Valider une compétence
 

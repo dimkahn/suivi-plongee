@@ -1,5 +1,5 @@
 // M5 — Corriger une note et retrouver l'historique.
-// Tournage du 2026-12-05, NT annule la note de la séance (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-12-05, NT annule la note de l'exercice sur la séance (changer cette date dans tous les scénarios les fait tous retourner).
 import { ouvrirGrille, ouvrirBloc, critere, noter } from '../grille.mjs';
 
 export default {
@@ -40,9 +40,9 @@ export default {
     await legende('L\'erreur et sa correction restent visibles : c\'est voulu.', 4000);
     await toucher(autre.getByRole('button', { name: 'Masquer l’historique' }), { apres: 600 });
 
-    await legende('Et si ce critère n\'a finalement pas été travaillé ce soir ? Touchez NT, non travaillé.', 0);
+    await legende('Et si cet exercice n\'a finalement pas été fait ce soir ? Touchez NT, non travaillé.', 0);
     await noter(g, 'Lâcher et reprise d\'embout', 'Non travaillé');
-    await legende('La note de la séance est annulée : le critère reprend l\'état qu\'il avait avant.', 4000);
+    await legende('La note de l\'exercice sur la séance est annulée : il reprend sa note d\'avant, et le critère est recalculé.', 4500);
     await legende(null, 0);
     await pause(500);
   }

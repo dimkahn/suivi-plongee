@@ -156,6 +156,60 @@ class NonTravailleTest {
         assertThat(critere.get("etatsExercices")).isEmpty();
     }
 
+    private long exercice(String numero) throws Exception {
+        for (JsonNode e : premierBloc().get("exercices")) {
+            if (e.get("numero").asText().equals(numero)) return e.get("id").asLong();
+        }
+        throw new AssertionError("Pas d'exercice " + numero);
+    }
+
+    private JsonNode noterExercice(long seance, String statut, long exercice) throws Exception {
+        return envoyer("POST", "/api/cursus/" + cursusId + "/evaluations", moniteur, """
+                {"critereId":%d,"seanceId":%d,"statut":"%s","exerciceId":%d}"""
+                .formatted(critereId, seance, statut, exercice), 201);
+    }
+
+    @Test
+    @DisplayName("NT sur un exercice annule sa note de la séance, pas celle d'un autre exercice ; le critère est recalculé")
+    void ntSurUnExercice() throws Exception {
+        long maitrise = exercice("1.7");
+        long initiation = exercice("1.1");
+        noterExercice(seance2, "ACQUIS", maitrise);              // critère acquis
+        noterExercice(seance2, "ACQUIS", initiation);            // reste acquis (jamais de recul)
+
+        noterExercice(seance2, "NON_ABORDE", maitrise);          // la maîtrise était une erreur
+
+        JsonNode critere = critere();
+        // Sans la maîtrise, il ne reste que l'initiation : le critère est en cours.
+        assertThat(critere.get("statut").asText()).isEqualTo("EN_COURS");
+        assertThat(critere.get("etatsExercices")).extracting(x -> x.get("exerciceId").asLong())
+                .containsExactly(initiation);
+        // Vue globale : la note annulée disparaît, le NT de l'exercice reste visible.
+        JsonNode historique = envoyer("GET", "/api/cursus/" + cursusId + "/matrice", moniteur, null, 200)
+                .get("lignes").get(0).get("historique");
+        assertThat(historique).hasSize(2);
+        assertThat(historique.get(1).get("statutExercice").asText()).isEqualTo("NON_ABORDE");
+        assertThat(historique.get(1).get("statut").asText()).isEqualTo("EN_COURS");
+        // Synthèse de la séance : reste la note de l'initiation.
+        JsonNode note = envoyer("GET", "/api/seances/" + seance2 + "/synthese?niveau=N1", moniteur, null, 200)
+                .get("criteres").get(0).get("notes").get(0);
+        assertThat(note.get("exercice").get("numero").asText()).isEqualTo("1.1");
+        assertThat(note.get("statutAffiche").asText()).isEqualTo("ACQUIS");
+    }
+
+    @Test
+    @DisplayName("NT sur un exercice : il reprend sa note d'une séance précédente")
+    void exerciceReprendSaNoteDAvant() throws Exception {
+        noterExercice(seance1, "EN_COURS", exercice16);
+        noterExercice(seance2, "ACQUIS", exercice16);
+
+        noterExercice(seance2, "NON_ABORDE", exercice16);
+
+        JsonNode etats = critere().get("etatsExercices");
+        assertThat(etats).hasSize(1);
+        assertThat(etats.get(0).get("statut").asText()).isEqualTo("EN_COURS");
+    }
+
     @Test
     @DisplayName("Un exercice de maîtrise obligatoire annulé par NT redevient attendu")
     void annuleUneMaitrise() throws Exception {

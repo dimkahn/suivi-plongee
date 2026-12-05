@@ -11,13 +11,17 @@ public interface EvaluationRepository extends JpaRepository<Evaluation, Long> {
 
     /**
      * Sous-requête : un NT « non travaillé » pris après la note {@code e}, sur
-     * le même critère, la même séance et le même suivi, l'annule.
+     * le même critère, la même séance et le même suivi, l'annule : sans
+     * exercice, toutes ; sinon, seulement les notes de son exercice.
      */
     String PAS_ANNULEE = """
             select nt.id from Evaluation nt
              where nt.nonTravaille = true and nt.id > e.id
                and nt.cursus = e.cursus and nt.critere = e.critere
-               and nt.seance = e.seance and nt.entrainement = e.entrainement)""";
+               and nt.seance = e.seance and nt.entrainement = e.entrainement
+               and ((nt.exercice is null and nt.exerciceLibre is null)
+                    or nt.exercice = e.exercice
+                    or (nt.exercice is null and e.exercice is null and nt.exerciceLibre = e.exerciceLibre)))""";
 
     java.util.Optional<Evaluation> findByReferenceClient(String referenceClient);
 
@@ -81,17 +85,6 @@ public interface EvaluationRepository extends JpaRepository<Evaluation, Long> {
            """)
     List<Evaluation> derniereParCritere(@Param("cursusId") Long cursusId,
                                         @Param("entrainement") boolean entrainement);
-
-    /** Notes d'un critère prises hors d'une séance, de la plus récente à la plus ancienne. */
-    @Query("""
-           select e from Evaluation e
-            where e.cursus.id = :cursusId and e.critere.id = :critereId
-              and e.entrainement = :entrainement
-              and (e.seance is null or e.seance.id <> :seanceId)
-            order by e.id desc
-           """)
-    List<Evaluation> horsSeance(@Param("cursusId") Long cursusId, @Param("critereId") Long critereId,
-                                @Param("entrainement") boolean entrainement, @Param("seanceId") Long seanceId);
 
     /** Historique complet d'un critere, du plus ancien au plus recent. */
     @Query("""
