@@ -1,12 +1,12 @@
 // A16 — La base d'exercices.
-// Tournage du 2026-11-21, blocs repliés (toucher pour ouvrir) ; 2026-10-19, 12e série (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-12-09, lieu, profondeur et matériel ; 2026-11-21, blocs repliés (toucher pour ouvrir) ; 2026-10-19, 12e série (changer cette date dans tous les scénarios les fait tous retourner).
 import { APPLI } from '../commun.mjs';
 
 export default {
   id: 'A16',
   titre: 'La base d\'exercices',
   public: 'Administrateur',
-  resume: 'Les exercices de chaque compétence du N1 au N3, par phase : critères, conseils, schéma, photos et vidéos, et les maîtrises obligatoires pour valider la compétence.',
+  resume: 'Les exercices de chaque compétence du N1 au N3, par phase : critères, conseils, lieu, profondeur et matériel, schéma, photos et vidéos, et les maîtrises obligatoires pour valider la compétence.',
   compte: 'presidente@club.fr',
   format: 'ordinateur',
 
@@ -23,6 +23,10 @@ export default {
     await legende('« Modifier » : numéro, phase, intitulé, et les critères travaillés, au moins un.', 4500);
     await defiler(400, 2000);
     await legende('Déroulement, critère de réussite, et les conseils de l\'encadrant : vigilance, erreurs fréquentes.', 4500);
+    await page.locator('dialog[open] #lieu').scrollIntoViewIfNeeded();
+    await pause(800);
+    await legende('« Se fait dès » : au sec, piscine, fosse ou milieu naturel, et la profondeur d\'eau qu\'il demande.', 5000);
+    await legende('Et le matériel à prévoir : le programme de séance le rassemble pour le moniteur.', 4000);
     await defiler(500, 2000);
     await legende('Puis le schéma, les photos et les vidéos, ajoutés tout de suite.', 4000);
     await legende('Une photo n\'est acceptée qu\'avec l\'accord des personnes reconnaissables : le club suit des mineurs.', 4500);
@@ -36,6 +40,7 @@ export default {
     await pause(1000);
     await legende('« Obligatoire » : un exercice de maîtrise que l\'élève doit avoir acquis pour valider la compétence.', 5000);
     await legende('Le MFT veut chaque critère validé : chaque critère qui a une maîtrise en a une obligatoire, cochée dans « Modifier ».', 5000);
+    await legende('Au N1, tous les obligatoires se font en piscine ou en fosse, à 6 m au plus : le N1 se valide au bassin.', 5000);
     await page.evaluate(() => window.scrollTo(0, 0));
     await pause(800);
     await legende('« Fiche » montre l\'exercice tel que le voient les moniteurs.', 0);

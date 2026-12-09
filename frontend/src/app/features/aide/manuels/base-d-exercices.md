@@ -3,7 +3,7 @@ titre: La base d'exercices
 rubrique: Administrateur
 videos: A16
 ecran: /admin/exercices
-mots: exercices, base, banque, initiation, perfectionnement, maîtrise, compétence, valider, validation, obligatoire, exercice obligatoire, critère non couvert, déroulement, critère de réussite, critères travaillés, conseils, vigilance, erreurs fréquentes, désactiver, N1, N2, N3, PA20, PE40, PA40, PE60, 40 m, 60 m, E4, milieu naturel, fosse, schéma, dessin, image, photo, photos, vidéo, vidéos, lien, droit à l'image, fiche, aucun, rafraîchir
+mots: exercices, base, banque, initiation, perfectionnement, maîtrise, compétence, valider, validation, obligatoire, exercice obligatoire, critère non couvert, déroulement, critère de réussite, critères travaillés, conseils, vigilance, erreurs fréquentes, désactiver, N1, N2, N3, PA20, PE40, PA40, PE60, 40 m, 60 m, E4, milieu naturel, fosse, piscine, bassin, au sec, lieu, se fait dès, profondeur, profondeur d'eau, matériel, matériel à prévoir, schéma, dessin, image, photo, photos, vidéo, vidéos, lien, droit à l'image, fiche, aucun, rafraîchir
 questions:
 - Pourquoi « Critère(s) : aucun » s'affiche sous les exercices ?
 - Pourquoi ma modification disparaît quand je rafraîchis la page ?
@@ -18,6 +18,9 @@ questions:
 - Pourquoi « Critère(s) sans exercice de maîtrise obligatoire » s'affiche ?
 - Un exercice de maîtrise réussi en fosse valide-t-il une compétence du N2 ou du N3 ?
 - Où se valident les exercices du N3 entre 40 et 60 m ?
+- Comment dire qu'un exercice se fait en fosse ou demande 6 m d'eau ?
+- Où noter le matériel à prévoir pour un exercice ?
+- Le N1 peut-il se valider entièrement en piscine et en fosse ?
 ---
 Administration, « Base d'exercices » : pour chaque compétence, ses exercices d'initiation, de perfectionnement et de maîtrise, avec leur déroulement, leur critère de réussite, les conseils de l'encadrant, un schéma, des photos et des vidéos. Les moniteurs y piochent pour préparer une séance, les retrouvent dans le parcours de formation et notent l'exercice réalisé avec chaque critère.
 
@@ -29,7 +32,19 @@ Administration, « Base d'exercices » : pour chaque compétence, ses exercices 
 4. Enregistrez.
 5. « Fiche » montre l'exercice tel que le voient les moniteurs.
 
-Sous chaque exercice, la liste signale « schéma », le nombre de photos et de vidéos, et « sans conseils » s'il en manque.
+Sous chaque exercice, la liste signale « schéma », le nombre de photos et de vidéos, « sans conseils » s'il en manque, et l'endroit où il se fait (« Fosse · 6 m »).
+
+## Lieu, profondeur et matériel
+
+Dans « Modifier » :
+
+- **« Se fait dès »** : le lieu le plus simple où l'exercice se fait. Au sec, piscine, fosse ou milieu naturel. Un exercice de piscine se fait aussi en fosse et en milieu naturel.
+- **« Profondeur d'eau (m) »** : la profondeur qu'il demande, vide s'il n'en exige pas. Par exemple 6 pour la remontée en expiration depuis 6 m.
+- **« Matériel à prévoir »** : bout lesté, plots, cartes-consignes…
+
+Quand un moniteur prépare le programme d'une séance, l'appli le prévient si un exercice se fait en milieu naturel alors que la séance est au bassin, ou s'il demande plus de profondeur que la séance n'en offre. Le matériel des exercices choisis est rassemblé sous « Matériel à prévoir ».
+
+Le N1 est rempli : chaque exercice a son lieu, sa profondeur et son matériel. Tous ses exercices obligatoires se font en piscine ou en fosse, à 6 m au plus, l'espace de validation du MFT : le N1 se valide entièrement au bassin. Les exercices écrits pour la mer (descente, évolution derrière le GP, respect du fond, paroi) ont une version de fosse, et leur version en milieu naturel reste décrite. Pour le N2 et le N3, à compléter si le club le souhaite.
 
 ## Exercices de maîtrise obligatoires
 
@@ -54,7 +69,7 @@ Dans « Modifier », une fois l'exercice enregistré :
 ## Bon à savoir
 
 - Un exercice est relié aux **critères** qu'il travaille (« 1.7 Gréage avec anomalie cachée » → « Gréage et dégréage »), pas à toute la compétence : dans la grille, on choisit l'exercice critère par critère.
-- Chaque note porte sur un exercice, qui peut être acquis à toutes les phases. **Le critère n'est acquis qu'avec un exercice de maîtrise relié à lui et acquis.** Un critère sans exercice de maîtrise s'acquiert comme avant : au N1, c'est le cas de « Départ plage » et de « Ventilation sur tuba et vidage du tuba », à compléter ici si le club le souhaite.
+- Chaque note porte sur un exercice, qui peut être acquis à toutes les phases. **Le critère n'est acquis qu'avec un exercice de maîtrise relié à lui et acquis.** Un critère sans exercice de maîtrise s'acquiert comme avant : au N1, c'est le cas de « Départ plage », à compléter ici si le club le souhaite. « Ventilation sur tuba et vidage du tuba » est travaillée par 5.8, qui ajoute un parcours en PMT et est obligatoire.
 - Un exercice qui a déjà servi à noter un élève **ne se supprime pas** : décochez « Proposé aux moniteurs (actif) ». Il n'est plus proposé mais reste lisible sur les notes passées.
 - Le numéro est celui du document du club (« 1.7 »). Au N1, le document numérote 9 « Retourner en surface » et 10 « Évoluer en sécurité », dans l'ordre inverse du MFT : les exercices sont bien rattachés à la bonne compétence.
 - **N2 et N3 : seul le milieu naturel valide.** Leurs exercices de maîtrise se font en milieu naturel. Une note prise en piscine ou en fosse, même sur un exercice de maîtrise acquis, ne compte qu'au suivi d'entraînement : elle ne rend pas le critère acquis et ne permet pas de valider la compétence. L'initiation et le perfectionnement peuvent se travailler en fosse.

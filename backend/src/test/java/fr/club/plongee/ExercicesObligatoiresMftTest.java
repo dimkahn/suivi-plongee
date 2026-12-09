@@ -150,6 +150,48 @@ class ExercicesObligatoiresMftTest {
     }
 
     @Test
+    @DisplayName("N1 : chaque exercice a un lieu ; les obligatoires se font au bassin, dans les 6 m de la validation (MFT)")
+    void n1ObligatoiresAuBassin() throws Exception {
+        String admin = jeton();
+        JsonNode ref = referentiel("N1", admin);
+        long id = ref.get("id").asLong();
+        int profondeurValidation = lire("/api/referentiels/" + id, admin).get("profondeurMaxValidation").asInt();
+        List<String> sansLieu = new ArrayList<>();
+        List<String> horsBassin = new ArrayList<>();
+        for (JsonNode e : lire("/api/referentiels/" + id + "/exercices", admin)) {
+            if (!e.get("actif").asBoolean()) continue;
+            String numero = e.get("numero").asText();
+            if (e.get("lieu").isNull()) sansLieu.add(numero);
+            if (!e.get("obligatoire").asBoolean()) continue;
+            boolean auBassin = !"MILIEU_NATUREL".equals(e.get("lieu").asText());
+            boolean profondeur = e.get("profondeurMin").isNull() || e.get("profondeurMin").asInt() <= profondeurValidation;
+            if (!auBassin || !profondeur) horsBassin.add(numero);
+        }
+        assertThat(sansLieu).isEmpty();
+        assertThat(horsBassin).isEmpty();
+    }
+
+    @Test
+    @DisplayName("N1 : « Ventilation sur tuba » a son exercice de maîtrise obligatoire")
+    void n1TubaObligatoire() throws Exception {
+        String admin = jeton();
+        long id = referentiel("N1", admin).get("id").asLong();
+        long tuba = -1;
+        for (JsonNode b : lire("/api/referentiels/" + id, admin).get("blocs")) {
+            for (JsonNode c : b.get("criteres")) {
+                if (c.get("savoirFaire").asText().startsWith("Ventilation sur tuba")) tuba = c.get("id").asLong();
+            }
+        }
+        List<String> obligatoires = new ArrayList<>();
+        for (JsonNode e : lire("/api/referentiels/" + id + "/exercices", admin)) {
+            boolean travaille = false;
+            for (JsonNode c : e.get("critereIds")) travaille |= c.asLong() == tuba;
+            if (travaille && e.get("obligatoire").asBoolean()) obligatoires.add(e.get("numero").asText());
+        }
+        assertThat(obligatoires).containsExactly("5.8");
+    }
+
+    @Test
     @DisplayName("La progression type du club prévoit chaque exercice obligatoire, en milieu naturel au N2 et au N3")
     void progressionsDuClubPrevoientLesObligatoires() throws Exception {
         String admin = jeton();

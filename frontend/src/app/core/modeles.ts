@@ -166,7 +166,16 @@ export interface ExerciceBaseVue {
   nombreVideos?: number;
   /** Exercice de maîtrise à acquérir pour valider la compétence. Absent d'une grille mise en cache avant. */
   obligatoire?: boolean;
+  /** Lieu le plus simple où il se fait ; null : non précisé. Absent d'une grille mise en cache avant. */
+  lieu?: LieuExercice | null;
+  /** Profondeur d'eau qu'il demande, en mètres. */
+  profondeurMin?: number | null;
+  /** Matériel à prévoir pour la séance. */
+  materiel?: string | null;
 }
+
+/** Du plus simple au plus exigeant : un exercice de piscine se fait aussi en fosse et en milieu naturel. */
+export type LieuExercice = 'AU_SEC' | 'PISCINE' | 'FOSSE' | 'MILIEU_NATUREL';
 
 /** Fiche complète d'un exercice de la base (`GET /api/exercices/{id}`), réseau obligatoire. */
 export interface FicheExerciceVue {
@@ -184,6 +193,9 @@ export interface FicheExerciceVue {
   deroulement: string | null;
   critereReussite: string | null;
   conseils: string | null;
+  lieu: LieuExercice | null;
+  profondeurMin: number | null;
+  materiel: string | null;
   actif: boolean;
   aSchema: boolean;
   criteres: { id: number; savoirFaire: string }[];
@@ -249,6 +261,12 @@ export interface DemandeExerciceBase {
   conseils: string;
   /** Exercice de maîtrise exigé pour valider la compétence (jamais pour une autre phase). */
   obligatoire: boolean;
+  /** Null : inchangé (comme les conseils) ; chaîne vide : retiré. */
+  lieu: LieuExercice | '' | null;
+  /** En mètres, de 1 à 60 ; 0 : retirée ; null : inchangée. */
+  profondeurMin: number | null;
+  /** Null : inchangé ; chaîne vide : effacé. */
+  materiel: string | null;
 }
 
 export interface BlocVue {

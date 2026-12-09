@@ -6,6 +6,7 @@ import fr.club.plongee.evaluation.repository.EvaluationRepository;
 import fr.club.plongee.referentiel.domain.BlocCompetence;
 import fr.club.plongee.referentiel.domain.Critere;
 import fr.club.plongee.referentiel.domain.ExerciceCompetence;
+import fr.club.plongee.referentiel.domain.LieuExercice;
 import fr.club.plongee.referentiel.domain.PhaseExercice;
 import fr.club.plongee.referentiel.repository.BlocCompetenceRepository;
 import fr.club.plongee.referentiel.repository.ExerciceCompetenceRepository;
@@ -45,7 +46,13 @@ public class ExerciceCompetenceController {
                               String conseils,
                               int nombrePhotos, int nombreVideos,
                               /** Exercice de maîtrise à acquérir pour valider la compétence. */
-                              boolean obligatoire) {
+                              boolean obligatoire,
+                              /** Lieu le plus simple où il se fait ; null : non précisé. */
+                              String lieu,
+                              /** Profondeur d'eau qu'il demande, en mètres ; null : sans exigence. */
+                              Integer profondeurMin,
+                              /** Matériel à prévoir pour la séance. */
+                              String materiel) {
 
         public static ExerciceVue de(ExerciceCompetence e, Set<Long> avecSchema) {
             return de(e, avecSchema, Map.of());
@@ -60,23 +67,24 @@ public class ExerciceCompetenceController {
                     e.getCriteres().stream()
                             .sorted(java.util.Comparator.comparingInt(Critere::getOrdre))
                             .map(Critere::getId).toList(),
-                    e.getConseils(), compte.photos(), compte.videos(), e.isObligatoire());
+                    e.getConseils(), compte.photos(), compte.videos(), e.isObligatoire(),
+                    e.getLieu() == null ? null : e.getLieu().name(), e.getProfondeurMin(), e.getMateriel());
         }
     }
 
     /**
      * {@code conseils} null : inchangés (écran d'une version précédente) ; vide : effacés.
      * {@code obligatoire} null : inchangé ; vrai pour un exercice de maîtrise seulement.
+     * {@code lieu} (nom d'un {@link LieuExercice}), {@code profondeurMin}, {@code materiel} : null,
+     * inchangés (écran d'une version précédente) ; vide ou profondeur 0, retirés.
      */
     public record DemandeExercice(String numero, int ordre, @NotNull PhaseExercice phase,
                                   String intitule, String deroulement, String critereReussite,
-                                  boolean actif, List<Long> critereIds, String conseils, Boolean obligatoire) {
+                                  boolean actif, List<Long> critereIds, String conseils, Boolean obligatoire,
+                                  String lieu, Integer profondeurMin, String materiel) {}
 
-        public DemandeExercice(String numero, int ordre, PhaseExercice phase, String intitule, String deroulement,
-                               String critereReussite, boolean actif, List<Long> critereIds, String conseils) {
-            this(numero, ordre, phase, intitule, deroulement, critereReussite, actif, critereIds, conseils, null);
-        }
-    }
+    /** Borne de saisie : la profondeur maximale d'un N3. */
+    static final int PROFONDEUR_MAX = 60;
 
     private final ReferentielRepository referentiels;
     private final BlocCompetenceRepository blocs;
@@ -186,11 +194,30 @@ public class ExerciceCompetenceController {
         e.setDeroulement(vide(d.deroulement()));
         e.setCritereReussite(vide(d.critereReussite()));
         if (d.conseils() != null) e.setConseils(vide(d.conseils()));
+        if (d.lieu() != null) e.setLieu(lieu(d.lieu()));
+        if (d.profondeurMin() != null) {
+            if (d.profondeurMin() < 0 || d.profondeurMin() > PROFONDEUR_MAX) {
+                throw new RegleMetierException("La profondeur demandée par l'exercice va de 1 à " + PROFONDEUR_MAX
+                        + " m ; laissez-la vide s'il n'en exige pas.");
+            }
+            e.setProfondeurMin(d.profondeurMin() == 0 ? null : d.profondeurMin());
+        }
+        if (d.materiel() != null) e.setMateriel(vide(d.materiel()));
         e.setActif(d.actif());
         // Choix du club (2026) : seul un exercice de maîtrise peut être exigé pour valider la compétence.
         if (d.obligatoire() != null) e.setObligatoire(d.obligatoire());
         if (e.isObligatoire() && d.phase() != PhaseExercice.MAITRISE) {
             throw new RegleMetierException("Seul un exercice de maîtrise peut être obligatoire pour valider la compétence.");
+        }
+    }
+
+    /** Vide : lieu retiré. */
+    private static LieuExercice lieu(String nom) {
+        if (nom.isBlank()) return null;
+        try {
+            return LieuExercice.valueOf(nom.trim());
+        } catch (IllegalArgumentException inconnu) {
+            throw new RegleMetierException("Choisissez le lieu de l'exercice : au sec, piscine, fosse ou milieu naturel.");
         }
     }
 

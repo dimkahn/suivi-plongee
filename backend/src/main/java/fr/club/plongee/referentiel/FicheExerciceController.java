@@ -47,7 +47,8 @@ public class FicheExerciceController {
     public record FicheVue(Long id, Long referentielId, String niveau, String versionMft,
                            Long blocId, int blocOrdre, String bloc, String regroupement,
                            String numero, String phase, String intitule,
-                           String deroulement, String critereReussite, String conseils, boolean actif,
+                           String deroulement, String critereReussite, String conseils,
+                           String lieu, Integer profondeurMin, String materiel, boolean actif,
                            boolean aSchema, List<CritereVue> criteres,
                            List<PhotoVue> photos, List<VideoVue> videos, List<PeriodeVue> periodes,
                            VoisinVue precedent, VoisinVue suivant) {}
@@ -100,7 +101,8 @@ public class FicheExerciceController {
         return new FicheVue(e.getId(), r.getId(), r.getNiveau().name(), r.getVersionMft(),
                 bloc.getId(), bloc.getOrdre(), bloc.getIntitule(), bloc.getRegroupement(),
                 e.getNumero(), e.getPhase().name(), e.getIntitule(),
-                e.getDeroulement(), e.getCritereReussite(), e.getConseils(), e.isActif(),
+                e.getDeroulement(), e.getCritereReussite(), e.getConseils(),
+                e.getLieu() == null ? null : e.getLieu().name(), e.getProfondeurMin(), e.getMateriel(), e.isActif(),
                 schemas.avecSchema(List.of(e.getId())).contains(e.getId()),
                 e.getCriteres().stream().sorted(Comparator.comparingInt(Critere::getOrdre))
                         .map(c -> new CritereVue(c.getId(), c.getSavoirFaire())).toList(),

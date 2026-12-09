@@ -3,7 +3,7 @@ titre: Préparer la séance de son groupe
 rubrique: Moniteur
 videos: M18
 ecran: /presences
-mots: programme, exercices, préparer, préparation, séance, contenu, consignes, durée, échauffement, commun, base d'exercices, exercices des compétences, initiation, perfectionnement, maîtrise, exercice libre, schéma, dessin, image, photo, critère de réussite, parcours, prévus ce mois-ci, par compétence, fiche complète, vidéo
+mots: programme, exercices, préparer, préparation, séance, contenu, consignes, durée, échauffement, commun, base d'exercices, exercices des compétences, initiation, perfectionnement, maîtrise, exercice libre, schéma, dessin, image, photo, critère de réussite, parcours, prévus ce mois-ci, par compétence, fiche complète, vidéo, matériel, matériel à prévoir, lieu, se fait dès, piscine, fosse, milieu naturel, profondeur, avertissement
 questions:
 - Comment ajouter un schéma à un exercice libre ?
 - Comment préparer le programme de ma séance ?
@@ -13,6 +13,8 @@ questions:
 - Qui peut préparer le programme d'un groupe ?
 - Où voir ce que les autres groupes ont prévu ?
 - Pourquoi la liste propose « Prévus par le parcours ce mois-ci » ?
+- Quel matériel prévoir pour ma séance ?
+- Pourquoi un exercice affiche « Demande 6 m d'eau » ou « Se fait en milieu naturel » ?
 ---
 Depuis « Présences », choisissez la séance puis « Préparer le programme », et ajoutez les exercices des compétences : chacun arrive avec ses critères, son déroulement et son critère de réussite. La fiche de chaque élève du groupe les reprend.
 
@@ -27,7 +29,13 @@ Depuis « Présences », choisissez la séance puis « Préparer le programme »
 7. Réglez la durée, complétez les consignes si besoin ; « monter », « descendre » et « supprimer » règlent l'ordre de la séance.
 8. Enregistrez.
 
-L'intitulé, les critères, le critère de réussite et le schéma d'un exercice des compétences viennent de la base : pour les changer, voyez avec un administrateur (Administration, « Base d'exercices »).
+## Lieu et matériel
+
+Chaque exercice des compétences dit où il se fait (« Se fait dès : Fosse · 6 m »), dans la liste comme sur sa carte. Un avertissement apparaît s'il ne convient pas à la séance : « Se fait en milieu naturel » pour une séance en piscine ou en fosse, ou « Demande 6 m d'eau : cette séance va jusqu'à 4 m » quand la séance indique sa profondeur maximale. L'exercice reste ajoutable : c'est un rappel.
+
+Sous les exercices, **« Matériel à prévoir »** rassemble le matériel des exercices des compétences du programme, avec leurs numéros : bout lesté, plots, cartes-consignes…
+
+L'intitulé, les critères, le critère de réussite, le schéma, le lieu et le matériel d'un exercice des compétences viennent de la base : pour les changer, voyez avec un administrateur (Administration, « Base d'exercices »).
 
 ## Exercice libre
 

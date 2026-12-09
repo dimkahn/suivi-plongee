@@ -3,7 +3,7 @@ titre: Adapter une progression type
 rubrique: Administrateur
 videos: A13, M24
 ecran: /admin/progressions
-mots: progression, période, mois, au programme, en retard, échéance, dupliquer, blocs, année, découpage, parcours, cursus, exercices de la période, étape, initiation, perfectionnement, maîtrise, obligatoire, exercices obligatoires, MFT, valider, plongées, stage, centre de plongée, mer, commercial, modèle, numéro de plongée
+mots: progression, période, mois, piscine, fosse, panne d'air, au programme, en retard, échéance, dupliquer, blocs, année, découpage, parcours, cursus, exercices de la période, étape, initiation, perfectionnement, maîtrise, obligatoire, exercices obligatoires, MFT, valider, plongées, stage, centre de plongée, mer, commercial, modèle, numéro de plongée
 questions:
 - Comment modifier la progression de l'année ?
 - Comment choisir les exercices de chaque période ?
@@ -54,3 +54,4 @@ La case « Désactiver les exercices N1 pensés pour la piscine » évite qu'ils
 - Un bloc peut figurer dans plusieurs périodes : son échéance est la fin de la dernière. Un exercice aussi peut revenir dans plusieurs périodes (révision).
 - Les exercices de la période sont proposés en premier quand un moniteur prépare le programme d'une séance de ces mois-là. Une progression par plongées n'a pas de période par date : chaque élève y est à sa propre étape.
 - Une proposition de parcours est installée pour le N1, le N2 et le N3 : initiation en début de saison, maîtrise à la fin ; au N2 et au N3, la maîtrise se place dans les périodes en milieu naturel.
+- Au N1, tout se valide au bassin : le tour d'horizon dès septembre, la panne d'air et les incidents dès novembre, ce qui demande de la profondeur en janvier-février (fosse), les dernières maîtrises en mars-avril. Mai-juin, en milieu naturel, garde le départ plage et l'observation du milieu.

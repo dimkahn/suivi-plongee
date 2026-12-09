@@ -48,6 +48,18 @@ public class ExerciceCompetence {
     @Column(columnDefinition = "text")
     private String conseils;
 
+    /** Lieu le plus simple où il se fait (V99_21) ; null : non précisé. */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private LieuExercice lieu;
+
+    /** Profondeur d'eau qu'il demande, en mètres (V99_21) ; null : sans exigence. */
+    private Integer profondeurMin;
+
+    /** Matériel à prévoir pour la séance (V99_21). */
+    @Column(columnDefinition = "text")
+    private String materiel;
+
     /** Désactivé : n'est plus proposé, mais reste lisible sur les notes passées. */
     @Column(nullable = false)
     private boolean actif = true;
@@ -141,6 +153,30 @@ public class ExerciceCompetence {
 
     public void setConseils(String conseils) {
         this.conseils = conseils;
+    }
+
+    public LieuExercice getLieu() {
+        return lieu;
+    }
+
+    public void setLieu(LieuExercice lieu) {
+        this.lieu = lieu;
+    }
+
+    public Integer getProfondeurMin() {
+        return profondeurMin;
+    }
+
+    public void setProfondeurMin(Integer profondeurMin) {
+        this.profondeurMin = profondeurMin;
+    }
+
+    public String getMateriel() {
+        return materiel;
+    }
+
+    public void setMateriel(String materiel) {
+        this.materiel = materiel;
     }
 
     public boolean isActif() {

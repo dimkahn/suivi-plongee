@@ -478,6 +478,14 @@ Compte : `e2@club.fr` · formats téléphone et ordinateur · 81 s
 15. Dans la fiche de Hugo, le vidage de masque est passé « en cours », avec le commentaire.
 16. Pour noter un élève à part, sa grille reste là, comme avant.
 
+### M18 — Préparer la séance de son groupe
+
+Chaque groupe prépare ses exercices et les critères qu'ils font travailler, avec le lieu de chacun et le matériel à prévoir ; la fiche de chaque élève les reprend.
+
+Compte : `e2@club.fr` · formats téléphone et ordinateur · manuel : `preparer-la-seance.md`
+
+_Pas encore tournée : le texte viendra au premier enregistrement._
+
 ### M20 — Noter au nom d'un autre encadrant
 
 Référent du groupe : rattraper la note d'un encadrant qui ne l'a pas saisie, sous son nom.
@@ -830,7 +838,7 @@ Compte : `presidente@club.fr` · formats téléphone et ordinateur · 40 s
 
 ### A16 — La base d'exercices
 
-Les exercices de chaque compétence du N1 au N3, par phase : critères, conseils, schéma, photos et vidéos, et les maîtrises obligatoires pour valider la compétence.
+Les exercices de chaque compétence du N1 au N3, par phase : critères, conseils, lieu, profondeur et matériel, schéma, photos et vidéos, et les maîtrises obligatoires pour valider la compétence.
 
 Compte : `presidente@club.fr` · formats téléphone et ordinateur
 

@@ -1,5 +1,5 @@
 // M24 — Le parcours de formation et la fiche d'un exercice.
-// Tournage du 2026-11-21, une étape ouverte à la fois ; 2026-10-19, 12e série (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-12-09, lieu et matériel sur la fiche, N1 revu pour la piscine et la fosse ; 2026-11-21, une étape ouverte à la fois ; 2026-10-19, 12e série (changer cette date dans tous les scénarios les fait tous retourner).
 // Parcours N1 de la saison de démo (progression type rattachée par V107) ;
 // le texte ne cite aucun exercice précis, chaque geste vérifie que son
 // élément existe.
@@ -42,7 +42,7 @@ export default {
     if (await exercice.count() > 0) {
       await legende('Touchez un exercice : sa fiche complète s\'ouvre.', 0);
       await toucher(exercice, { apres: 1800 });
-      await legende('Les critères qu\'il travaille, son déroulement et son critère de réussite.', 4000);
+      await legende('Où il se fait (au sec, piscine, fosse, milieu naturel, avec la profondeur d\'eau), ses critères, son déroulement, le matériel à prévoir et son critère de réussite.', 5000);
       await defiler(450, 1500);
       await legende('Les conseils de l\'encadrant : points de vigilance, erreurs fréquentes, comment y remédier.', 4500);
       await defiler(450, 1500);

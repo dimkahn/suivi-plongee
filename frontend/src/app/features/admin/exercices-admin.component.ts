@@ -10,6 +10,7 @@ import { SchemaExerciceComponent } from '../../core/schema-exercice.component';
 import { PhotoExerciceComponent } from '../../core/photo-exercice.component';
 import { reduirePhoto } from '../../core/reduire-photo';
 import { criteresSansObligatoire } from '../../core/exercices-obligatoires';
+import { LIEUX, libelleLieu } from '../../core/lieu-exercice';
 import { RouterLink } from '@angular/router';
 import {
   BlocReferentielVue, DemandeExerciceBase, ExerciceBaseVue, PhaseExercice, PhotoExerciceVue, ReferentielVue,
@@ -87,6 +88,7 @@ interface Formulaire extends DemandeExerciceBase {
                         @if (e.nombrePhotos) { <span class="secondaire">· {{ e.nombrePhotos }} photo(s)</span> }
                         @if (e.nombreVideos) { <span class="secondaire">· {{ e.nombreVideos }} vidéo(s)</span> }
                         @if (!e.conseils) { <span class="secondaire">· sans conseils</span> }
+                        @if (libelleLieu(e); as lieu) { <span class="pastille lieu">{{ lieu }}</span> }
                       </span>
                       <span class="criteres-exercice">Critère(s) : {{ libellesCriteres(bloc, e) }}</span>
                       @if (e.critereReussite) { <span class="secondaire">Réussite : {{ e.critereReussite }}</span> }
@@ -151,6 +153,24 @@ interface Formulaire extends DemandeExerciceBase {
         <label for="conseils">Conseils de l'encadrant</label>
         <textarea id="conseils" rows="3" [(ngModel)]="f.conseils"
                   placeholder="Points de vigilance, erreurs fréquentes et comment y remédier"></textarea>
+        <div class="ligne-champs">
+          <div>
+            <label for="lieu">Se fait dès</label>
+            <select id="lieu" [(ngModel)]="f.lieu">
+              <option [ngValue]="null">Non précisé</option>
+              @for (l of lieux; track l.valeur) { <option [ngValue]="l.valeur">{{ l.libelle }}</option> }
+            </select>
+          </div>
+          <div>
+            <label for="profondeur">Profondeur d'eau (m)</label>
+            <input id="profondeur" type="number" min="1" max="60" inputmode="numeric" placeholder="aucune"
+                   [(ngModel)]="f.profondeurMin">
+          </div>
+        </div>
+        <p class="secondaire">Le lieu le plus simple où l'exercice se fait (un exercice de piscine se fait aussi en fosse),
+          et la profondeur qu'il demande : le programme de séance prévient s'il ne se fait pas là.</p>
+        <label for="materiel">Matériel à prévoir</label>
+        <textarea id="materiel" rows="2" [(ngModel)]="f.materiel" placeholder="ex. Bout lesté, plots, cartes-consignes"></textarea>
         <label class="case">
           <input type="checkbox" [(ngModel)]="f.actif"> Proposé aux moniteurs (actif)
         </label>
@@ -281,6 +301,7 @@ interface Formulaire extends DemandeExerciceBase {
     .criteres-exercice { font-size: .8125rem; color: var(--profond); }
     .non-couverts { margin: var(--pas-2) 0 0; }
     .pastille.obligatoire { background: var(--profond); color: #fff; }
+    .pastille.lieu { border: 1px solid var(--trait); color: var(--profond); }
     fieldset.criteres { margin: var(--pas-2) 0 0; padding: var(--pas) var(--pas-2); border: 1px solid var(--trait); border-radius: var(--r-s); }
     fieldset.criteres legend { font-weight: 700; font-size: .9375rem; padding: 0 4px; }
     fieldset.criteres .case { margin: 0; font-weight: 400; }
@@ -300,6 +321,8 @@ interface Formulaire extends DemandeExerciceBase {
 export class ExercicesAdminComponent {
   private api = inject(ApiService);
   readonly phases = PHASES;
+  readonly lieux = LIEUX;
+  readonly libelleLieu = libelleLieu;
 
   referentiels = signal<ReferentielVue[]>([]);
   referentielId = signal<number | null>(null);
@@ -377,6 +400,7 @@ export class ExercicesAdminComponent {
     this.formulaire.set({
       id: null, blocId: bloc.id, numero: `${bloc.ordre}.${ordre}`, ordre, phase: 'INITIATION' as PhaseExercice,
       intitule: '', deroulement: null, critereReussite: null, actif: true, conseils: '', obligatoire: false,
+      lieu: null, profondeurMin: null, materiel: null,
       // Une compétence à un seul critère : il est coché d'office.
       critereIds: bloc.criteres.length === 1 ? [bloc.criteres[0].id] : []
     });
@@ -387,7 +411,8 @@ export class ExercicesAdminComponent {
     this.formulaire.set({
       id: e.id, blocId: e.blocId, numero: e.numero, ordre: e.ordre, phase: e.phase, intitule: e.intitule,
       deroulement: e.deroulement, critereReussite: e.critereReussite, actif: e.actif,
-      critereIds: [...(e.critereIds ?? [])], conseils: e.conseils ?? '', obligatoire: !!e.obligatoire
+      critereIds: [...(e.critereIds ?? [])], conseils: e.conseils ?? '', obligatoire: !!e.obligatoire,
+      lieu: e.lieu ?? null, profondeurMin: e.profondeurMin ?? null, materiel: e.materiel ?? null
     });
     void this.chargerMedias(e.id);
   }
@@ -515,7 +540,11 @@ export class ExercicesAdminComponent {
     if (referentielId == null) return;
     const { id, blocId, ...saisie } = f;
     // Seul un exercice de maîtrise peut être obligatoire (le serveur refuse le reste).
-    const demande = { ...saisie, obligatoire: saisie.phase === 'MAITRISE' && saisie.obligatoire };
+    const demande = {
+      ...saisie, obligatoire: saisie.phase === 'MAITRISE' && saisie.obligatoire,
+      // Toujours envoyés : vides, ils retirent lieu, profondeur (un champ nombre vidé rend '' ou null) et matériel.
+      lieu: saisie.lieu || '', profondeurMin: saisie.profondeurMin || 0, materiel: saisie.materiel ?? ''
+    } satisfies DemandeExerciceBase;
     this.envoi.set(true);
     this.erreur.set(null);
     try {

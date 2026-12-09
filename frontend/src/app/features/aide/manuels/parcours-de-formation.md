@@ -3,7 +3,7 @@ titre: Le parcours de formation et la fiche d'un exercice
 rubrique: Moniteur
 videos: M24
 ecran: /parcours
-mots: parcours, cursus, progression, étape, période, mois, plongées, stage, mer, exercices, initiation, perfectionnement, maîtrise, fiche, fiche complète, schéma, photo, photos, vidéo, vidéos, conseils, erreurs fréquentes, vigilance, N1, N2, N3, en ce moment, hors du parcours, obligatoire, obligatoire pour valider
+mots: parcours, cursus, progression, étape, période, mois, plongées, stage, mer, exercices, initiation, perfectionnement, maîtrise, fiche, fiche complète, schéma, photo, photos, vidéo, vidéos, conseils, erreurs fréquentes, vigilance, lieu, piscine, fosse, profondeur, matériel, N1, N2, N3, en ce moment, hors du parcours, obligatoire, obligatoire pour valider
 questions:
 - Quels exercices faire avec mes élèves ce mois-ci ?
 - Où voir le parcours d'un niveau, du début à la fin de la saison ?
@@ -12,7 +12,7 @@ questions:
 - Que veut dire « En ce moment » dans le parcours ?
 - Pourquoi un exercice n'a pas de photo ni de vidéo ?
 ---
-Menu « Parcours » : l'année de chaque niveau, étape par étape (périodes de mois), avec les compétences travaillées et les exercices prévus, de l'initiation à la maîtrise. Chaque exercice ouvre sa fiche complète : déroulement, critère de réussite, conseils de l'encadrant, schéma, photos et vidéos.
+Menu « Parcours » : l'année de chaque niveau, étape par étape (périodes de mois), avec les compétences travaillées et les exercices prévus, de l'initiation à la maîtrise. Chaque exercice ouvre sa fiche complète : où il se fait (« Se fait dès : Fosse · 6 m »), déroulement, matériel à prévoir, critère de réussite, conseils de l'encadrant, schéma, photos et vidéos.
 
 ## Pas à pas
 

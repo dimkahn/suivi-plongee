@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -19,6 +20,7 @@ import { libellePreparation } from '../../core/niveaux';
 import { periodeDuMois } from '../../core/progression';
 import { reduirePhoto } from '../../core/reduire-photo';
 import { ChargementComponent } from '../../core/chargement.component';
+import { avertissementLieu, libelleLieu, materielAPrevoir } from '../../core/lieu-exercice';
 
 /** Un exercice en cours d'édition ; `cle` ne sert qu'au suivi de la liste à l'écran. */
 interface Brouillon {
@@ -89,7 +91,8 @@ async function imageAEnvoyer(fichier: File): Promise<File> {
  */
 @Component({
   selector: 'app-programme-exercices',
-  imports: [ChargementComponent, FormsModule, RouterLink, DialogueComponent, PastillePhaseComponent, SchemaExerciceComponent],
+  imports: [ChargementComponent, FormsModule, RouterLink, DialogueComponent, PastillePhaseComponent, SchemaExerciceComponent,
+            NgTemplateOutlet],
   template: `
     <h1>Programme d'exercices</h1>
     @if (seances().length > 0) {
@@ -185,6 +188,7 @@ async function imageAEnvoyer(fichier: File): Promise<File> {
               </li>
             }
           </ol>
+          <ng-container [ngTemplateOutlet]="listeMateriel" />
         }
       } @else {
       @if (brouillons().length === 0) {
@@ -202,7 +206,13 @@ async function imageAEnvoyer(fichier: File): Promise<File> {
               </div>
               <p class="secondaire">
                 {{ libelleFormationId(b.referentielId) }} · exercice de la base des compétences
+                @if (infoBase(base.id); as info) {
+                  @if (libelleLieu(info); as lieu) { · se fait dès : {{ lieu }} }
+                }
               </p>
+              @if (infoBase(base.id); as info) {
+                @if (avertissement(info); as a) { <p class="avertissement-lieu">{{ a }}</p> }
+              }
               @if (b.criteres.length > 0) {
                 <ul class="choisis">
                   @for (c of b.criteres; track c.id) {
@@ -358,6 +368,8 @@ async function imageAEnvoyer(fichier: File): Promise<File> {
         }
       </ol>
 
+      <ng-container [ngTemplateOutlet]="listeMateriel" />
+
       <div class="ajouts">
         <button type="button" class="bouton-principal ajout-base" (click)="ouvrirBase()" [disabled]="!reseau.enLigne()">
           + Ajouter des exercices des compétences
@@ -437,6 +449,8 @@ async function imageAEnvoyer(fichier: File): Promise<File> {
                   <span>
                     <strong>{{ e.intitule }}</strong>
                     @if (e.critereReussite) { <span class="secondaire reussite">Réussite : {{ e.critereReussite }}</span> }
+                    @if (libelleLieu(e); as lieu) { <span class="secondaire reussite">Se fait dès : {{ lieu }}</span> }
+                    @if (avertissement(e); as a) { <span class="avertissement-lieu">{{ a }}</span> }
                   </span>
                 </label>
                 <a class="bouton-discret petit" [href]="'/exercices/' + e.id" target="_blank" rel="noopener">Fiche complète ↗</a>
@@ -464,6 +478,19 @@ async function imageAEnvoyer(fichier: File): Promise<File> {
       </app-dialogue>
       }
     }
+
+    <ng-template #listeMateriel>
+      @if (materiel().length > 0) {
+        <section class="carte materiel" aria-labelledby="titre-materiel">
+          <h2 id="titre-materiel">Matériel à prévoir</h2>
+          <ul>
+            @for (m of materiel(); track m.materiel) {
+              <li><span class="bloc">{{ m.numeros.join(', ') }}</span> {{ m.materiel }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </ng-template>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
@@ -550,6 +577,10 @@ async function imageAEnvoyer(fichier: File): Promise<File> {
     .depot input { position: absolute; width: 1px; height: 1px; opacity: 0; }
     .depot.inactif { opacity: .5; cursor: default; }
     app-schema-exercice { margin: var(--pas) 0; }
+    .avertissement-lieu { display: block; margin: 0 0 var(--pas); color: var(--accent); font-size: .875rem; font-weight: 700; }
+    .materiel { margin-top: var(--pas-3); padding: var(--pas-2) var(--pas-3); }
+    .materiel h2 { margin: 0 0 var(--pas); font-size: 1rem; }
+    .materiel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   `]
 })
 export class ProgrammeExercicesComponent {
@@ -644,6 +675,7 @@ export class ProgrammeExercicesComponent {
   /** Garde tous les programmes et met en édition celui du groupe affiché. */
   private appliquer(exercices: ExerciceVue[]): void {
     this.tous.set(exercices);
+    void this.chargerBases(exercices.filter(e => e.exerciceBase).map(e => e.referentielId!));
     const seanceId = Number(this.id());
     const brouillons = this.exercicesDuProgramme().map(e => versBrouillon(e, seanceId));
     this.brouillons.set(brouillons);
@@ -775,6 +807,51 @@ export class ProgrammeExercicesComponent {
   }
   /** Base d'exercices chargée par formation. */
   private bases = signal<Map<number, ExerciceBaseVue[]>>(new Map());
+
+  /**
+   * Bases des formations dont le programme tire des exercices : leur lieu
+   * et leur matériel ne viennent qu'avec la base. Sans réseau ou en cas
+   * d'erreur, le programme s'affiche simplement sans eux.
+   */
+  private async chargerBases(referentielIds: number[]): Promise<void> {
+    for (const id of new Set(referentielIds)) {
+      if (this.bases().has(id)) continue;
+      try {
+        const liste = await firstValueFrom(this.api.exercicesBase(id));
+        this.bases.set(new Map(this.bases()).set(id, liste));
+      } catch { /* lieu et matériel restent absents */ }
+    }
+  }
+
+  /** Exercice de la base, avec son lieu et son matériel, s'il est chargé. */
+  infoBase(exerciceId: number | null): ExerciceBaseVue | null {
+    if (exerciceId == null) return null;
+    for (const liste of this.bases().values()) {
+      const e = liste.find(x => x.id === exerciceId);
+      if (e) return e;
+    }
+    return null;
+  }
+
+  readonly libelleLieu = libelleLieu;
+
+  /** Exercice qui ne se fait pas à cette séance : milieu naturel au bassin, ou trop peu de fond. */
+  avertissement(e: ExerciceBaseVue): string | null {
+    const s = this.seance();
+    return s ? avertissementLieu(e, s) : null;
+  }
+
+  /** Matériel des exercices de la base du programme affiché (en édition ou en lecture). */
+  materiel = computed(() => {
+    const ids = this.lectureSeule()
+      ? this.exercicesDuProgramme().map(e => e.exerciceBase?.id)
+      : this.brouillons().map(b => b.exerciceBase?.id);
+    const exercices = ids.flatMap(id => {
+      const e = this.infoBase(id ?? null);
+      return e ? [{ numero: e.numero, materiel: e.materiel }] : [];
+    });
+    return materielAPrevoir(exercices);
+  });
 
   /** Proposer d'abord les exercices que le parcours prévoit pour le mois de la séance. */
   baseParcours = signal(true);

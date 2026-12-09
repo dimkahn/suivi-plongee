@@ -1,5 +1,5 @@
 // M18 — Préparer la séance de son groupe : le programme d'exercices.
-// Tournage du 2026-11-23, boutons NA non acquis / ECA / A, NT sans note (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-12-09, lieu des exercices et matériel à prévoir ; 2026-11-23, boutons NA non acquis / ECA / A, NT sans note (changer cette date dans tous les scénarios les fait tous retourner).
 // Séance du lundi 21 septembre en piscine, comme M17 : Hugo Lemaire (groupe
 // Débutants) y est noté présent dans les données de démo. e2 est référent
 // des Débutants : leur programme est le sien ; celui de « Prépa N2 » ne
@@ -10,7 +10,7 @@ export default {
   id: 'M18',
   titre: 'Préparer la séance de son groupe',
   public: 'Moniteur',
-  resume: 'Chaque groupe prépare ses exercices et les critères qu\'ils font travailler ; la fiche de chaque élève les reprend.',
+  resume: 'Chaque groupe prépare ses exercices et les critères qu\'ils font travailler, avec le lieu de chacun et le matériel à prévoir ; la fiche de chaque élève les reprend.',
   compte: 'e2@club.fr',
 
   async jouer(g) {
@@ -44,17 +44,22 @@ export default {
     await choisir(base.locator('#base-competence'), 'Évoluer dans l\'eau - Se ventiler', { exact: false });
     await legende('… puis le temps : initiation, perfectionnement ou maîtrise.', 0);
     await toucher(base.getByRole('button', { name: 'Initiation', exact: true }), { apres: 900 });
+    await toucher(base.locator('label').filter({ hasText: 'Ventilation et vidage du tuba' }).locator('input'), { apres: 700 });
     await toucher(base.locator('label').filter({ hasText: 'Vidage de masque, paliers 1 à 3' }).locator('input'), { apres: 900 });
+    await legende('Chaque exercice dit où il se fait : piscine, fosse, et la profondeur d\'eau qu\'il demande.', 4000);
     await toucher(base.getByRole('button', { name: /^Ajouter \d+ exercice/ }), { apres: 1500 });
     let exercice = page.locator('li.exercice').last();
-    await legende('L\'exercice arrive avec son numéro, ses critères, son déroulement et son critère de réussite.', 4000);
+    await legende('Chaque exercice arrive avec son numéro, ses critères, son déroulement et son critère de réussite.', 4000);
+    await legende('Si un exercice se fait en milieu naturel, ou demande plus de fond que la séance, un avertissement le dit.', 4500);
     await legende('« Fiche complète » ouvre ses conseils, ses photos et ses vidéos.', 3000);
     await saisir(exercice.getByLabel('Durée (min)'), '15');
+    await page.locator('section.materiel').scrollIntoViewIfNeeded();
+    await legende('Sous les exercices, « Matériel à prévoir » rassemble ce qu\'il faut apporter au bord du bassin.', 4000);
 
     await legende('Pour la nage ou l\'échauffement : un exercice libre.', 0);
     await toucher(page.getByRole('button', { name: /^\+ Exercice libre/ }), { apres: 900 });
     exercice = page.locator('li.exercice').last();
-    await saisir(exercice.getByLabel('Intitulé de l\'exercice 2'), 'Palmage 200 m');
+    await saisir(exercice.getByLabel('Intitulé de l\'exercice 3'), 'Palmage 200 m');
     await toucher(exercice.getByRole('button', { name: 'Perfectionnement', exact: true }), { apres: 700 });
     await toucher(exercice.getByRole('button', { name: 'Choisir les critères' }), { apres: 1200 });
     await cocherCritere(g, exercice, 'Palmage ventral en surface');

@@ -10,6 +10,7 @@ import { PastillePhaseComponent, libellePhase } from '../../core/phase-exercice'
 import { SchemaExerciceComponent } from '../../core/schema-exercice.component';
 import { PhotoExerciceComponent } from '../../core/photo-exercice.component';
 import { plagePeriode } from '../../core/progression';
+import { libelleLieu } from '../../core/lieu-exercice';
 import { ChargementComponent } from '../../core/chargement.component';
 
 /** Une vidéo publiée par le club ou un fichier vidéo se lit dans la page ; le reste s'ouvre à part. */
@@ -42,6 +43,10 @@ export function videoDansLaPage(v: VideoExerciceVue): boolean {
         {{ f.intitule }}
       </h1>
       <p class="phase">{{ libellePhase(f.phase) }}@if (!f.actif) { · <strong>désactivé</strong> (plus proposé) }</p>
+      @if (libelleLieu(f); as lieu) {
+        <p class="lieu-exercice">Se fait dès : <strong>{{ lieu }}</strong>
+          @if (f.profondeurMin) { <span class="secondaire">(profondeur d'eau demandée)</span> }</p>
+      }
 
       <section class="carte">
         <h2>Critères travaillés</h2>
@@ -59,6 +64,12 @@ export function videoDansLaPage(v: VideoExerciceVue): boolean {
         <section class="carte">
           <h2>Organisation et déroulement</h2>
           <p class="texte">{{ f.deroulement }}</p>
+        </section>
+      }
+      @if (f.materiel) {
+        <section class="carte materiel-exercice">
+          <h2>Matériel à prévoir</h2>
+          <p class="texte">{{ f.materiel }}</p>
         </section>
       }
       @if (f.critereReussite) {
@@ -187,6 +198,7 @@ export class FicheExerciceComponent {
   erreur = signal<string | null>(null);
 
   readonly libellePhase = libellePhase;
+  readonly libelleLieu = libelleLieu;
   readonly plage = plagePeriode;
   readonly videoDansLaPage = videoDansLaPage;
 
