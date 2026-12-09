@@ -40,3 +40,8 @@ Ce fichier est l'historique. Les règles en vigueur sont dans `.claude/rules/pla
 
 ## Consigne sur plusieurs cases d'un coup (2026)
 - **Décision :** sélection de plusieurs cases (glisser à la souris, appui long au téléphone) et `PUT /api/planning/saison/{id}/cases`, en tout ou rien.
+
+## Palanquées de la séance au bassin (2026-12-09, V99_20)
+- **Contexte :** un moniteur veut, avant une séance en piscine ou en fosse, fixer le rôle de chaque moniteur et lui envoyer par e-mail ses élèves et ses exercices. La fiche de sécurité compose déjà des palanquées, mais pour le milieu naturel (DP, profondeurs, gaz, signature) : trop lourde au bassin.
+- **Décision :** un écran à part, `/seances/:id/palanquees`, ouvert depuis « Aujourd'hui » et « Présences » (bouton « Palanquées », séances `ARTIFICIEL` seulement). Par groupe d'entraînement, mêmes droits que le programme d'exercices. Seuls les présents se placent (réponse PRESENT à la soirée, élève annoncé PRESENT), une personne dans une seule palanquée de la séance ; un responsable par palanquée (rôles : responsable, second, stagiaire). Chaque palanquée reprend le programme du groupe et du commun, on décoche. Envoi par bouton, pas à chaque modification ; l'écran signale « modifiées depuis l'envoi ».
+- **Écarté :** l'envoi automatique (trop de mails) ; relier ces palanquées à la fiche de sécurité d'une fosse (plus tard, un bouton « reprendre dans la fiche » si le club le demande) ; retirer d'office une personne qui se désiste (elle reste, signalée).

@@ -85,6 +85,12 @@ export const routes: Routes = [
       .then(m => m.ProgrammeExercicesComponent)
   },
   {
+    path: 'seances/:id/palanquees',
+    canActivate: [gardeConnecte, gardeEncadrant],
+    loadComponent: () => import('./features/seances/palanquees-seance.component')
+      .then(m => m.PalanqueesSeanceComponent)
+  },
+  {
     path: 'seances/:id/synthese',
     canActivate: [gardeConnecte, gardeEncadrant],
     loadComponent: () => import('./features/seances/synthese-seance.component')

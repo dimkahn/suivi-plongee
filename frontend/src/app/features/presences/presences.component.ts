@@ -167,6 +167,11 @@ function normaliser(texte: string): string {
              [queryParams]="lienProgramme()">
             Préparer le programme
           </a>
+          @if (s.milieu === 'ARTIFICIEL') {
+            <a class="bouton-discret" [routerLink]="['/seances', s.id, 'palanquees']" [queryParams]="lienProgramme()">
+              Palanquées
+            </a>
+          }
         </div>
         @if (exercicesOuverts()) {
           <div id="contenu-exercices">

@@ -18,5 +18,14 @@ public interface DisponibiliteEncadrantRepository extends JpaRepository<Disponib
            """)
     List<DisponibiliteEncadrant> parSaison(@Param("saisonId") Long saisonId);
 
+    /** Les encadrants qui ont donné cette réponse pour la soirée. */
+    @Query("""
+           select d from DisponibiliteEncadrant d
+             join fetch d.utilisateur
+            where d.dateSoiree = :date and d.reponse = :reponse
+           """)
+    List<DisponibiliteEncadrant> parSoiree(@Param("date") LocalDate date,
+                                           @Param("reponse") DisponibiliteEncadrant.Reponse reponse);
+
     Optional<DisponibiliteEncadrant> findByUtilisateurIdAndDateSoiree(Long utilisateurId, LocalDate dateSoiree);
 }

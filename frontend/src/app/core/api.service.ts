@@ -15,7 +15,7 @@ import {
   DemandeSortie, SeancePossibleVue, SortieVue, BilanEnvoiParametres, BilanNotationGroupee, DemandeNotationGroupee,
   DemandeExercice, ProgrammeVue, ExerciceBaseVue, DemandeExerciceBase, SyntheseSeanceVue, TravailSeanceVue,
   SyntheseGroupeVue, FicheExerciceVue, PhotoExerciceVue, VideoExerciceVue, EtatValidationVue,
-  ResumeEquipementVue, SignalementMaterielVue
+  ResumeEquipementVue, SignalementMaterielVue, PalanqueesSeanceVue, DemandePalanqueeSeance, BilanEnvoiPalanquees
 } from './modeles';
 import { MAGASIN_CACHE, ecrire, lire, supprimer } from './base-locale';
 import {
@@ -441,6 +441,22 @@ export class ApiService {
                              exercices: DemandeExercice[]): Observable<ProgrammeVue> {
     const params: Record<string, number> = groupeId == null ? {} : { groupeId };
     return this.http.put<ProgrammeVue>(`/api/seances/${seanceId}/programme`, exercices, { params });
+  }
+
+  /** Palanquées d'une séance au bassin, groupe par groupe, avec les présents (encadrants). Nécessite le réseau. */
+  palanqueesSeance(seanceId: number): Observable<PalanqueesSeanceVue> {
+    return this.http.get<PalanqueesSeanceVue>(`/api/seances/${seanceId}/palanquees`);
+  }
+
+  /** Remplace les palanquées du groupe par la liste donnée ; celles des autres groupes ne bougent pas. */
+  enregistrerPalanqueesSeance(seanceId: number, groupeId: number,
+                              palanquees: DemandePalanqueeSeance[]): Observable<PalanqueesSeanceVue> {
+    return this.http.put<PalanqueesSeanceVue>(`/api/seances/${seanceId}/palanquees`, palanquees, { params: { groupeId } });
+  }
+
+  /** Envoie à chaque encadrant des palanquées du groupe la sienne, par e-mail. */
+  envoyerPalanqueesSeance(seanceId: number, groupeId: number): Observable<BilanEnvoiPalanquees> {
+    return this.http.post<BilanEnvoiPalanquees>(`/api/seances/${seanceId}/palanquees/envoi`, null, { params: { groupeId } });
   }
 
   /** Plusieurs élèves présents, un ou plusieurs critères, un même commentaire. Nécessite le réseau. */

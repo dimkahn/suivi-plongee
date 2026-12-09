@@ -17,6 +17,7 @@ import noterLesPresents from './noter-les-presents.md';
 import syntheseDesNotes from './synthese-des-notes.md';
 import syntheseDesCompetences from './synthese-des-competences.md';
 import preparerLaSeance from './preparer-la-seance.md';
+import palanqueesDeLaSeance from './palanquees-de-la-seance.md';
 import parcoursDeFormation from './parcours-de-formation.md';
 import ficheDeSecurite from './fiche-de-securite.md';
 import groupesDePlongeurs from './groupes-de-plongeurs.md';
@@ -86,6 +87,7 @@ const SOURCES: Record<string, string> = {
   'synthese-des-notes': syntheseDesNotes,
   'synthese-des-competences': syntheseDesCompetences,
   'preparer-la-seance': preparerLaSeance,
+  'palanquees-de-la-seance': palanqueesDeLaSeance,
   'parcours-de-formation': parcoursDeFormation,
   'fiche-de-securite': ficheDeSecurite,
   'groupes-de-plongeurs': groupesDePlongeurs,

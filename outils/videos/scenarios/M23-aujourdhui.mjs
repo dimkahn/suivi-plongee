@@ -1,5 +1,5 @@
 // M23 — La page « Aujourd'hui » : la séance du jour en un coup d'œil.
-// Tournage du 2026-10-12, 12e série (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-12-09, bouton « Palanquées » au bassin (changer cette date dans tous les scénarios les fait tous retourner).
 // La page montre la séance du jour du tournage, ou la prochaine : le texte
 // ne cite ni date ni lieu, et chaque geste vérifie que son bouton existe.
 export default {
@@ -34,6 +34,9 @@ export default {
       await legende('Le bilan de vos groupes : présents, et présents pas encore évalués.', 3500);
     }
     await legende('Programme d\'exercices, fiche de sécurité en milieu naturel : tout part d\'ici.', 3500);
+    if (await carte.getByRole('link', { name: 'Palanquées', exact: true }).count() > 0) {
+      await legende('En piscine ou en fosse, « Palanquées » répartit les présents de votre groupe et les envoie aux moniteurs.', 4000);
+    }
     await legende('En milieu naturel, le jour même, « Compléter au retour de plongée » ouvre la saisie du profil réalisé.', 4000);
     await legende('Le premier bouton ouvre la feuille de présence de la séance, filtrée sur votre groupe.', 0);
     await toucher(carte.locator('.actions a').first(), { apres: 2500 });

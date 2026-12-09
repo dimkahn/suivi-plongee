@@ -32,6 +32,7 @@ const ECRANS: { adresse: string; manuels: string[]; pourEleve?: string[] }[] = [
   { adresse: '/groupes-entrainement/synthese', manuels: ['synthese-des-competences'] },
   { adresse: '/presences', manuels: ['faire-l-appel', 'noter-les-presents', 'synthese-des-notes', 'preparer-la-seance'] },
   { adresse: '/seances/:x/programme', manuels: ['preparer-la-seance'] },
+  { adresse: '/seances/:x/palanquees', manuels: ['palanquees-de-la-seance'] },
   { adresse: '/seances/:x/synthese', manuels: ['synthese-des-notes'] },
   { adresse: '/parcours', manuels: ['parcours-de-formation'] },
   { adresse: '/exercices/:x', manuels: ['parcours-de-formation'] },

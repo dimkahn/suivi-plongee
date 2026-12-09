@@ -535,7 +535,7 @@ Compte : `e2@club.fr` · formats téléphone et ordinateur
 
 ### M23 — La page « Aujourd'hui »
 
-En ouvrant l'appli : où va son groupe au bassin, sa réponse de présence, et de quoi faire l'appel, préparer le programme et la fiche de sécurité.
+En ouvrant l'appli : où va son groupe au bassin, sa réponse de présence, et de quoi faire l'appel, préparer le programme, les palanquées et la fiche de sécurité.
 
 Compte : `e2@club.fr` · formats téléphone et ordinateur · manuel : `aujourdhui.md`
 
@@ -546,10 +546,11 @@ Compte : `e2@club.fr` · formats téléphone et ordinateur · manuel : `aujourdh
 5. Puis une carte par séance : le lundi, la piscine et la fosse.
 6. Le bilan de vos groupes : présents, et présents pas encore évalués.
 7. Programme d'exercices, fiche de sécurité en milieu naturel : tout part d'ici.
-8. En milieu naturel, le jour même, « Compléter au retour de plongée » ouvre la saisie du profil réalisé.
-9. Le premier bouton ouvre la feuille de présence de la séance, filtrée sur votre groupe.
-10. Sur téléphone, « Aujourd'hui » est aussi le premier onglet, en bas de l'écran.
-11. Après « Préparer hors ligne », la page s'ouvre même sans réseau.
+8. En piscine ou en fosse, « Palanquées » répartit les présents de votre groupe et les envoie aux moniteurs.
+9. En milieu naturel, le jour même, « Compléter au retour de plongée » ouvre la saisie du profil réalisé.
+10. Le premier bouton ouvre la feuille de présence de la séance, filtrée sur votre groupe.
+11. Sur téléphone, « Aujourd'hui » est aussi le premier onglet, en bas de l'écran.
+12. Après « Préparer hors ligne », la page s'ouvre même sans réseau.
 
 ### M24 — Le parcours de formation
 
@@ -580,6 +581,14 @@ Compte : `e3@club.fr` · formats téléphone et ordinateur
 5. En haut, qui a signé et quand ; sur la feuille, la case signature dit « signée électroniquement ».
 6. À chaque ouverture, l'appli vérifie que le contenu est bien celui qui a été signé ; sinon, une alerte rouge.
 7. Dans la liste, l'étiquette « Signée » : la fiche ne se modifie plus, elle se relit et s'imprime.
+
+### M27 — Composer les palanquées de la séance
+
+Au bassin, répartir les présents du groupe en palanquées, donner son rôle à chaque moniteur, choisir les exercices, puis envoyer à chacun sa palanquée par e-mail.
+
+Compte : `e2@club.fr` · formats téléphone et ordinateur · manuel : `palanquees-de-la-seance.md`
+
+_Pas encore tournée : le texte viendra au premier enregistrement._
 
 ## Administrateur
 

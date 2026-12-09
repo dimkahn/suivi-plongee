@@ -1909,3 +1909,94 @@ export interface SyntheseGroupeVue {
   /** Élèves du groupe sans formation sur la saison. */
   sansFormation: string[];
 }
+
+/** Rôle d'un moniteur dans une palanquée de séance au bassin. */
+export type RolePalanqueeSeance = 'RESPONSABLE' | 'SECOND' | 'STAGIAIRE';
+
+/** Un encadrant qui a répondu présent à la soirée ; `groupeIds` : ses groupes ce soir-là. */
+export interface EncadrantPresentVue {
+  utilisateurId: number;
+  prenom: string;
+  nom: string;
+  niveauEncadrement: string | null;
+  groupeIds: number[];
+}
+
+/** Un élève annoncé présent à la séance ; `groupeId` null s'il n'est rangé dans aucun groupe. */
+export interface ElevePresentVue {
+  eleveId: number;
+  prenom: string;
+  nom: string;
+  niveau: string;
+  groupeId: number | null;
+}
+
+/** `present` faux : s'est désisté depuis qu'il a été placé. */
+export interface EncadrantPalanqueeVue {
+  utilisateurId: number;
+  prenom: string;
+  nom: string;
+  niveauEncadrement: string | null;
+  role: RolePalanqueeSeance;
+  libelleRole: string;
+  present: boolean;
+}
+
+export interface ElevePalanqueeVue {
+  eleveId: number;
+  prenom: string;
+  nom: string;
+  niveau: string | null;
+  present: boolean;
+}
+
+export interface PalanqueeSeanceVue {
+  numero: number;
+  encadrants: EncadrantPalanqueeVue[];
+  eleves: ElevePalanqueeVue[];
+  /** Exercices du programme que cette palanquée ne fera pas. */
+  exercicesExclus: number[];
+}
+
+export interface ExercicePalanqueeVue {
+  id: number;
+  intitule: string;
+  dureeMinutes: number | null;
+  /** Exercice du programme commun à toute la séance. */
+  commun: boolean;
+}
+
+export interface GroupePalanqueesVue {
+  id: number;
+  nom: string;
+  niveauPrepare: string | null;
+  modifiable: boolean;
+  mien: boolean;
+  palanquees: PalanqueeSeanceVue[];
+  exercices: ExercicePalanqueeVue[];
+  envoyeesLe: string | null;
+  modifieesDepuisEnvoi: boolean;
+}
+
+export interface PalanqueesSeanceVue {
+  seanceId: number;
+  date: string;
+  lieu: string | null;
+  groupes: GroupePalanqueesVue[];
+  encadrantsPresents: EncadrantPresentVue[];
+  elevesPresents: ElevePresentVue[];
+}
+
+export interface DemandePalanqueeSeance {
+  encadrants: { utilisateurId: number; role: RolePalanqueeSeance }[];
+  eleveIds: number[];
+  exercicesExclus: number[];
+}
+
+export interface BilanEnvoiPalanquees {
+  envoyes: string[];
+  sansEmail: string[];
+  echecs: string[];
+  /** Placés mais plus présents (désistés, compte fermé) : rien ne leur est envoyé. */
+  nonPresents: string[];
+}
