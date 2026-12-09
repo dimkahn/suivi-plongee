@@ -24,7 +24,7 @@ mvn -N -Pdev antrun:run@dev-stop     # arrête le frontend détaché
 
 Le frontend proxifie `/api` vers `localhost:8080`. Comptes de démo dans le
 README, mot de passe `plongee2026`. Outils `.claude/` : skills `nouvel-ecran`,
-`nouvel-endpoint`, `nouvelle-migration`, `lancer-appli`, `bonnes-pratiques-angular`, `bonnes-pratiques-spring`, `refactoriser`,
+`nouvel-endpoint`, `nouvelle-migration`, `tdd`, `lancer-appli`, `bonnes-pratiques-angular`, `bonnes-pratiques-spring`, `refactoriser`,
 `apple-design` (relecture de design d'un écran, guides d'Apple, en anglais) ; agent
 `relecteur-donnees-personnelles` (avant un commit qui touche des données de
 personnes). Historique des choix : `docs/decisions/`.
@@ -48,40 +48,14 @@ du … », plus l'entrée de `outils/videos/SCENARIOS.md`). Les chercher par
 écran, sélecteurs CSS, libellés ; le dire dans le résumé. Dispensés : tests,
 outillage, refactorisation. Détail : skill `nouvel-ecran`.
 
-## TDD
+## TDD (détail : skill `tdd`)
 
 Toute modification de comportement (règle métier, endpoint, droit, bogue) :
-1. **Rouge** : un seul test, lancé seul, qui échoue **pour la bonne raison**
-   (assertion, pas compilation ni données de démo).
-2. **Vert** : le code le plus simple qui le fait passer.
-3. **Refactoriser** au vert, puis relancer la classe entière.
-
-**Refactoriser** (changer la forme, pas le comportement ; skill `refactoriser`) :
-- Toujours au vert : partir de tests verts ; rien ne protège le code ? d'abord
-  un test de caractérisation qui passe sur l'existant.
-- Petits pas, tests relancés à chaque pas ; un bogue trouvé en route se traite
-  à part (test rouge, commit séparé), jamais dans la refactorisation.
-- Rien ne bouge pour l'utilisateur ni pour les téléphones : API (JSON rejoué
-  hors ligne), base et migrations publiées, droits, IndexedDB, sélecteurs et
-  libellés des vidéos. Sinon, c'est un changement : rouge d'abord.
-- Commit à part, « Refactorisation : … », sans manuel ni vidéo.
-
-- Un bogue = d'abord un test qui le reproduit, et il reste.
-- Tester le comportement visible : backend par l'API (`@SpringBootTest` +
-  `MockMvc`, profil `dev`, compte de démo, comme `AdhesionTest`), test
-  unitaire sans Spring pour une règle pure ; frontend : Vitest pour la logique
-  de `core/` et des services, pas la mise en page.
-- Droits testés aussi en négatif : 403 mauvais rôle, refus d'habilitation,
-  422 lisible.
-- Nommer le test par la règle, en français (`@DisplayName("Un E1 ne peut pas
-  noter un élève de N2")`).
-- Tests indépendants, chacun crée ses données ; ne pas modifier
-  `V100__donnees_demo.sql` pour un test ; source externe remplacée par une
-  fausse (`GenerationSaisonTest`).
-- Pas de code de production sans test qui l'exige, sauf affichage pur
-  (vérifié dans le navigateur, `lancer-appli`).
-- Avant de commiter : `mvn test` et `npm test -- --watch=false` verts. Ne
-  jamais désactiver ni affaiblir un test ; un test qui semble faux, le dire.
+test d'abord. **Rouge** (un seul test, qui échoue pour la bonne raison),
+**vert** (le code le plus simple), **refactoriser** au vert (skill
+`refactoriser`, commit à part « Refactorisation : … »). Un bogue = d'abord un
+test qui le reproduit. Avant de commiter : `mvn test` et
+`npm test -- --watch=false` verts ; ne jamais désactiver ni affaiblir un test.
 
 ## Décisions structurantes
 

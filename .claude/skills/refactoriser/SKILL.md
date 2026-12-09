@@ -9,7 +9,7 @@ argument-hint: "[ce qu'on restructure, ex. extraire la carte voyage de sejour.co
 Refactoriser, c'est changer la forme du code **sans changer son comportement** :
 même écran, mêmes réponses de l'API, mêmes données en base, mêmes droits. Si
 quelque chose change pour l'utilisateur, ce n'est plus une refactorisation :
-TDD de `CLAUDE.md` (test rouge d'abord), et manuel + vidéo dans le même commit.
+skill `tdd` (test rouge d'abord), et manuel + vidéo dans le même commit.
 
 ## 1. Avant de toucher au code
 
