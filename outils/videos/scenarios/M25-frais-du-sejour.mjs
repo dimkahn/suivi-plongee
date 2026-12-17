@@ -1,5 +1,5 @@
 // M25 — Moniteur du séjour : saisir une dépense, pour soi ou pour un élève, avec la photo ou le PDF de la note.
-// Tournage du 2026-11-21, le contour de la note en direct sur l'aperçu de l'appareil photo, la photo de la note passe au scanner (bords trouvés, recadrage, filtre « Document ») ; même jour, « Ajouter une dépense » en toutes lettres au téléphone aussi (plus de bouton rond) ; 2026-11-16, la facture en PDF (« Joindre un PDF »), 17e série, la barre du séjour en bas de l'écran du téléphone, « Ajouter une dépense » en bouton rond « + » sur le téléphone, les frais en trois vues (Dépenses, Qui doit quoi, Comptes), les frais ouverts par l'onglet « Frais » (l'encart du haut de page retiré), les élèves notent aussi leurs frais (changer cette date dans tous les scénarios les fait tous retourner).
+// Tournage du 2026-12-17, les dépenses rangées « Par catégorie », avec le total de chacune ; 2026-11-21, le contour de la note en direct sur l'aperçu de l'appareil photo, la photo de la note passe au scanner (bords trouvés, recadrage, filtre « Document ») ; même jour, « Ajouter une dépense » en toutes lettres au téléphone aussi (plus de bouton rond) ; 2026-11-16, la facture en PDF (« Joindre un PDF »), 17e série, la barre du séjour en bas de l'écran du téléphone, « Ajouter une dépense » en bouton rond « + » sur le téléphone, les frais en trois vues (Dépenses, Qui doit quoi, Comptes), les frais ouverts par l'onglet « Frais » (l'encart du haut de page retiré), les élèves notent aussi leurs frais (changer cette date dans tous les scénarios les fait tous retourner).
 import { APPLI } from '../commun.mjs';
 
 export default {
@@ -49,6 +49,8 @@ export default {
     await saisir('#d-montant', '36,00');
     await choisir('#d-payeur', 'Le club');
     await toucher(page.getByRole('button', { name: 'Enregistrer' }), { apres: 2500 });
+    await legende('« Par catégorie » range les dépenses sous Hébergement, Transport, Repas, Plongée, Autre, avec le total de chacune.', 0);
+    await toucher(page.getByRole('button', { name: 'Par catégorie' }), { apres: 4000 });
     await legende('Dans « Qui doit quoi » : « … doit … au club ». Un moniteur du séjour note le remboursement.', 0);
     await toucher(page.getByRole('tab', { name: 'Qui doit quoi' }), { apres: 4000 });
     await legende('Tous les participants, élèves compris, notent aussi ce qu\'ils ont payé : par le lien et le code reçus par e-mail.', 4500);

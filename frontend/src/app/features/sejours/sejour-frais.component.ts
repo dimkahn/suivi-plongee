@@ -19,6 +19,7 @@ import { CameraNoteComponent, cameraDisponible } from './camera-note.component';
 import { montrerCarte } from './carte-voyage.component';
 import { envoiCarte } from './voyage';
 import { preuveEnAttente, preuvesAConfirmer, texteBilanDecompte } from './fin-des-comptes';
+import { depensesParCategorie } from './frais-par-categorie';
 
 /** Dans les listes « Payé par », « Qui a remboursé », « À qui » : le club (null pour le serveur). */
 const CLUB = 'club';
@@ -40,6 +41,9 @@ interface BrouillonDepense {
 
 /** La vue montrée sous le solde : une à la fois (tout, à l'impression). */
 type VueFrais = 'depenses' | 'remboursements' | 'comptes';
+
+/** L'ordre de la liste des dépenses : par date (celui du serveur) ou rangées par catégorie. */
+type ClassementDepenses = 'date' | 'categorie';
 
 /** Une photo ou un PDF choisi, pas encore envoyé : le fichier et l'aperçu d'une photo (null pour un PDF). */
 interface PhotoAEnvoyer {
@@ -158,45 +162,60 @@ interface PhotoAEnvoyer {
           <h3>Dépenses</h3>
           <span class="secondaire">{{ f.depenses.length }} · total <strong>{{ euros(f.comptes.totalCentimes) }}</strong></span>
         </div>
-        <ul class="lignes-cartes">
-          @for (dep of f.depenses; track dep.id) {
-            <li class="carte depense">
-              <details [open]="deplie()">
-                <summary>
-                  <span class="quoi">
-                    <span class="nom">{{ dep.libelle }}</span>
-                    <span class="secondaire">payé par {{ nomDe(dep.payeurId) }}</span>
-                  </span>
-                  @if (dep.photos.length > 0) { <span aria-label="avec le justificatif" title="Photo ou PDF de la note">📎</span> }
-                  <span class="montant">{{ euros(dep.montantCentimes) }}</span>
-                </summary>
-                <p class="secondaire">{{ libelleCategorie(dep.categorie) }}@if (dep.jour) { · {{ dateFr(dep.jour) }}}</p>
-                <p>Partagé entre {{ partage(dep) }}</p>
-                @if (dep.photos.length > 0) {
-                  <div class="vignettes">
-                    @for (ph of dep.photos; track ph) {
-                      @if (estPdf(dep, ph)) {
-                        <button type="button" class="vignette pdf" (click)="agrandir(dep.id, ph, true)"
-                                [attr.aria-label]="'Voir le PDF de la note : ' + dep.libelle">📄<span>PDF</span></button>
-                      } @else {
-                        <button type="button" class="vignette" (click)="agrandir(dep.id, ph)"
-                                [attr.aria-label]="'Voir la photo de la note : ' + dep.libelle">
-                          @if (urlPhoto(dep.id, ph); as url) { <img [src]="url" alt=""> } @else { <span>📎</span> }
-                        </button>
-                      }
-                    }
-                  </div>
-                }
-                @if (d.depensesModifiables.includes(dep.id)) {
-                  <div class="actions sans-impression">
-                    <button type="button" class="bouton-discret" (click)="ouvrirDepense(dep)">Modifier</button>
-                    <button type="button" class="bouton-discret danger" (click)="supprimerDepense(dep)">Supprimer</button>
-                  </div>
-                }
-              </details>
-            </li>
+        @if (!deplie()) {
+          <app-onglets class="classement-depenses sans-impression" libelle="Classer les dépenses" [boutons]="true"
+                       [options]="classements" [choisi]="classement()" (choisir)="classement.set($event)" />
+        }
+        <!-- Par date : une seule liste, sans titre ; par catégorie : un titre et le total de chacune. -->
+        @for (g of groupes(); track g.code) {
+          @if (g.libelle) {
+            <h4 class="titre-categorie"><span>{{ g.libelle }}</span>
+              <span class="montant">{{ euros(g.totalCentimes) }}</span></h4>
           }
-        </ul>
+          <ul class="lignes-cartes">
+            @for (dep of g.depenses; track dep.id) {
+              <li class="carte depense">
+                <details [open]="deplie()">
+                  <summary>
+                    <span class="quoi">
+                      <span class="nom">{{ dep.libelle }}</span>
+                      <span class="secondaire">payé par {{ nomDe(dep.payeurId) }}</span>
+                    </span>
+                    @if (dep.photos.length > 0) { <span aria-label="avec le justificatif" title="Photo ou PDF de la note">📎</span> }
+                    <span class="montant">{{ euros(dep.montantCentimes) }}</span>
+                  </summary>
+                  <p class="secondaire">{{ libelleCategorie(dep.categorie) }}@if (dep.jour) { · {{ dateFr(dep.jour) }}}</p>
+                  <p>Partagé entre {{ partage(dep) }}</p>
+                  @if (dep.photos.length > 0) {
+                    <div class="vignettes">
+                      @for (ph of dep.photos; track ph) {
+                        @if (estPdf(dep, ph)) {
+                          <button type="button" class="vignette pdf" (click)="agrandir(dep.id, ph, true)"
+                                  [attr.aria-label]="'Voir le PDF de la note : ' + dep.libelle">📄<span>PDF</span></button>
+                        } @else {
+                          <button type="button" class="vignette" (click)="agrandir(dep.id, ph)"
+                                  [attr.aria-label]="'Voir la photo de la note : ' + dep.libelle">
+                            @if (urlPhoto(dep.id, ph); as url) { <img [src]="url" alt=""> } @else { <span>📎</span> }
+                          </button>
+                        }
+                      }
+                    </div>
+                  }
+                  @if (d.depensesModifiables.includes(dep.id)) {
+                    <div class="actions sans-impression">
+                      <button type="button" class="bouton-discret" (click)="ouvrirDepense(dep)">Modifier</button>
+                      <button type="button" class="bouton-discret danger" (click)="supprimerDepense(dep)">Supprimer</button>
+                    </div>
+                  }
+                </details>
+              </li>
+            }
+          </ul>
+        }
+        @if (horsListe() > 0) {
+          <p class="secondaire">Le total compte aussi {{ euros(horsListe()) }} de lignes d'additions de restaurant
+            des autres, qui ne sont pas affichées.</p>
+        }
       }
 
       @if (deplie() || vue() === 'remboursements') {
@@ -508,6 +527,10 @@ interface PhotoAEnvoyer {
     .solde-ok { padding: var(--pas-2); }
     .titre-depenses { display: flex; justify-content: space-between; align-items: baseline; gap: var(--pas);
                       flex-wrap: wrap; margin-top: var(--pas-2); }
+    .classement-depenses { display: block; margin: var(--pas) 0; }
+    .titre-categorie { display: flex; justify-content: space-between; align-items: baseline; gap: var(--pas);
+                       margin: var(--pas-2) 0 var(--pas); padding-bottom: 4px; border-bottom: 1px solid var(--trait);
+                       font-size: .9375rem; }
     .depense { padding: 0 var(--pas-2); }
     .depense details[open] { padding-bottom: var(--pas-2); }
     summary { min-height: 44px; display: flex; align-items: center; gap: var(--pas); cursor: pointer; }
@@ -578,6 +601,27 @@ export class SejourFraisComponent {
     { valeur: 'comptes', libelle: 'Comptes' }
   ];
   vue = signal<VueFrais>('depenses');
+  readonly classements: OptionOnglet<ClassementDepenses>[] = [
+    { valeur: 'date', libelle: 'Par date' },
+    { valeur: 'categorie', libelle: 'Par catégorie' }
+  ];
+  classement = signal<ClassementDepenses>('date');
+  /** La liste des dépenses : d'un bloc (par date, et à l'impression), ou par catégorie avec le total de chacune. */
+  readonly groupes = computed<{ code: string; libelle: string | null; totalCentimes: number; depenses: DepenseVue[] }[]>(() => {
+    const depenses = this.frais().depenses;
+    return this.classement() === 'categorie' && !this.deplie()
+      ? depensesParCategorie(depenses)
+      : [{ code: 'toutes', libelle: null, totalCentimes: 0, depenses }];
+  });
+  /**
+   * Par catégorie, ce que le total compte sans que la liste le montre : les lignes d'additions de restaurant
+   * des autres, masquées par le serveur. Sans cela, la somme des catégories ne ferait pas le total.
+   */
+  readonly horsListe = computed(() => {
+    if (this.groupes()[0]?.libelle === null) return 0;
+    const f = this.frais();
+    return f.comptes.totalCentimes - f.depenses.reduce((t, d) => t + d.montantCentimes, 0);
+  });
   /** La fenêtre des gestes moins fréquents (remboursement, export, clôture). */
   gestesOuverts = signal(false);
   readonly aDesGestes = computed(() => {
